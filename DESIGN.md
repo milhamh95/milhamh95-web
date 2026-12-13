@@ -45,20 +45,36 @@ Sizes (16px base, nothing below 14px):
   compiles to the Catppuccin `base` color (the page background), not 16px, and hides the text
 - Dates, tag pills: `text-sm` (smallest size on the site)
 
-Paragraphs in `.prose` (post body, About) are justified with `hyphens: auto`, set in
-`global.css` — no per-page class needed.
+Text is left-aligned everywhere. Don't justify it: uneven word gaps make it harder to read.
+Home headline is `text-4xl sm:text-5xl`; dates in lists and section labels use `font-mono`.
 
 ## Layout
 
-Header and footer sit on `bg-mantle` (one shade darker than the `base` page, in both
-flavors) plus a `surface0` border, so they read as separate without a loud color.
+A calm notebook: one `max-w-3xl` column, generous spacing, minimal chrome.
 
-Reading-focused, single-column. Content is capped at a comfortable line length
-(`max-w-2xl`/`max-w-3xl`), generous vertical spacing, minimal chrome.
+- **Header**: a floating pill (`bg-base`, `surface0` border;
+  `mantle` would push light-mode mauve below 4.5:1) stuck to the top. The footer is
+  only a top border.
+- **Home**: avatar, headline, intro with highlighted links, social pills, explainers, then the
+  five latest posts. The explainer row appears once three published posts have `explainer: true`.
+- **Post lists** (home, blog, category, tag, search): compact text rows grouped by year, with no
+  thumbnails. Title and date on one line, then description, then category, reading time and tags.
+- **Post page**: title, one line of meta, tags, cover, body. The table of contents sits in the
+  right margin on large screens.
 
-Blog post lists use the Astrowind "List" layout: image on the left (when a post has
-`heroImage`), title/date/summary on the right. Falls back to text-only cleanly when there's
-no image — do not use a grid/card layout, which leaves empty space for image-less posts.
+## Color blindness
+
+- Category is a shape plus a label plus a color: blue square for Dev Notes, peach triangle for Off
+  Topics. Blue and peach stay apart in the common types of color blindness; red and green don't.
+- Highlighted words (`.mark`) keep `text` as their color; the tint is decoration and the
+  underline says they are links.
+- Latte blue and mauve look alike to many color-blind readers, so never let those two carry a
+  difference on their own.
+
+## Motion
+
+Small and optional: `.rise` fades home sections in, explainer cards lift on hover. Everything
+moving is off under `prefers-reduced-motion`.
 
 ## Code blocks
 

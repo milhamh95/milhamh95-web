@@ -1,7 +1,7 @@
 ---
 import type { Page } from "astro";
 import type { CollectionEntry } from "astro:content";
-import PostListItem from "./PostListItem.astro";
+import PostList from "./PostList.astro";
 
 interface Props {
   page: Page<CollectionEntry<"blog">>;
@@ -10,8 +10,8 @@ interface Props {
 const { page } = Astro.props;
 ---
 
-<div id="post-list" class="mt-8 flex flex-col gap-12 sm:gap-16">
-  {page.data.map((post) => <PostListItem post={post} />)}
+<div id="post-list">
+  <PostList posts={page.data} />
 </div>
 
 {page.lastPage > 1 && (

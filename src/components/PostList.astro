@@ -1,0 +1,22 @@
+---
+import PostListItem from "./PostListItem.astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+}
+
+const { posts } = Astro.props;
+const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))];
+---
+
+{years.map((year) => (
+  <section class="mt-8">
+    <h2 class="border-b border-surface0 pb-2 font-mono text-sm font-semibold text-subtext1">{year}</h2>
+    <div class="divide-y divide-surface0">
+      {posts
+        .filter((post) => post.data.pubDate.getFullYear() === year)
+        .map((post) => <PostListItem post={post} />)}
+    </div>
+  </section>
+))}

@@ -41,6 +41,8 @@
      reads clearly. Mocha's blue already passes as-is, so no separate variant
      needed there (see the .dark block below). */
   --ctp-blue-strong: #1a57d0;
+  /* Latte peach is too faint for a small shape on base, so it is darkened here. */
+  --ctp-peach-strong: #c24a00;
 }
 
 /* Catppuccin Mocha — https://catppuccin.com/palette/#flavor-mocha */
@@ -72,6 +74,7 @@
   --ctp-mantle: #181825;
   --ctp-crust: #11111b;
   --ctp-blue-strong: var(--ctp-blue); /* already reads fine against crust text here */
+  --ctp-peach-strong: var(--ctp-peach);
 }
 
 @theme {
@@ -82,6 +85,7 @@
   --color-red: var(--ctp-red);
   --color-maroon: var(--ctp-maroon);
   --color-peach: var(--ctp-peach);
+  --color-peach-strong: var(--ctp-peach-strong);
   --color-yellow: var(--ctp-yellow);
   --color-green: var(--ctp-green);
   --color-teal: var(--ctp-teal);
@@ -187,12 +191,6 @@ html {
 
 .prose details[open] summary {
   margin-bottom: 0.5rem;
-}
-
-/* hyphens: auto needs <html lang>; without it justified lines get wide word gaps. */
-.prose p {
-  text-align: justify;
-  hyphens: auto;
 }
 
 /* Shiki sets its own background-color as an inline style (always Mocha's base,
@@ -347,4 +345,49 @@ html {
   background-color: #11111b; /* ctp-mocha crust, matches pre bg: masks the code scrolling under it */
   color: #7f849c; /* ctp-mocha overlay1 */
   user-select: none;
+}
+
+/* A highlighted word that is also a link: the underline says "link", the tint is decoration. */
+.mark {
+  border-radius: 0.375rem;
+  padding: 0.05rem 0.4rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: color-mix(in srgb, var(--mark) 18%, transparent);
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: background-color 0.15s;
+}
+
+.mark:hover {
+  background-color: color-mix(in srgb, var(--mark) 32%, transparent);
+}
+
+.dot-grid {
+  background-image: radial-gradient(var(--color-overlay0) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse at top right, black, transparent 65%);
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--rise-order, 0) * 70ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
 }

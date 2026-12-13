@@ -1,11 +1,13 @@
 ---
+import { SOCIAL } from "../lib/social";
+
 // Structure adapted from reference/astrowind/src/components/widgets/Footer.astro,
 // simplified and re-colored to the site's tokens.
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-surface0 bg-mantle">
-  <div class="mx-auto flex max-w-5xl flex-col items-center gap-4 px-4 py-8 sm:flex-row sm:justify-between">
+<footer class="border-t border-surface0">
+  <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-8 sm:flex-row sm:justify-between">
     <p class="text-subtext1">&copy; {year} Muhammad Ilham Hidayat</p>
 
     <div class="flex items-center gap-1">
@@ -19,7 +21,7 @@ const year = new Date().getFullYear();
         </svg>
       </a>
       <a
-        href="https://github.com/milhamh95"
+        href={SOCIAL.github}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"
@@ -30,7 +32,7 @@ const year = new Date().getFullYear();
         </svg>
       </a>
       <a
-        href="https://www.linkedin.com/in/milhamhidayat/"
+        href={SOCIAL.linkedin}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="LinkedIn"
@@ -41,7 +43,7 @@ const year = new Date().getFullYear();
         </svg>
       </a>
       <a
-        href="https://x.com/milhamh95"
+        href={SOCIAL.x}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="X (Twitter)"
@@ -52,7 +54,7 @@ const year = new Date().getFullYear();
         </svg>
       </a>
       <a
-        href="mailto:mail@milhamh.com"
+        href={SOCIAL.email}
         aria-label="Email"
         class="rounded-md p-2 text-subtext1 hover:bg-surface0 hover:text-text"
       >

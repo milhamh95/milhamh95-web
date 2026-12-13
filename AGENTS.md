@@ -16,7 +16,7 @@ system — read DESIGN.md before touching any styling.
   Frontmatter schema is enforced by `src/content.config.ts`.
 - `src/lib/posts.ts` — shared helpers (`getPublishedPosts`, `formatDate`). Use these instead
   of calling `getCollection("blog")` directly, so drafts and sort order stay consistent.
-- `src/components/` — `Header`, `Footer`, `ThemeToggle`, `PostListItem`. Structure/markup was
+- `src/components/` — `Header`, `Footer`, `ThemeToggle`, `PostList`, `PostListItem`, `CategoryMark`. Structure/markup was
   adapted from `reference/astrowind/` (gitignored, MIT-licensed template, reference only —
   never import from it).
 - Interactive post diagrams (e.g. `KafkaPartitionKeyMotion.tsx`) use React + framer motion via

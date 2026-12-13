@@ -1,0 +1,17 @@
+---
+// Shape, color and text each identify the category, so none has to be seen alone.
+import { CATEGORY_LABELS } from "../lib/posts";
+
+interface Props {
+  category: keyof typeof CATEGORY_LABELS;
+}
+
+const { category } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-1.5">
+  <svg viewBox="0 0 10 10" class:list={["size-2.5 shrink-0", category === "dev-notes" ? "fill-blue-strong" : "fill-peach-strong"]} aria-hidden="true">
+    {category === "dev-notes" ? <rect x="1" y="1" width="8" height="8" rx="1" /> : <path d="M5 0 10 9H0Z" />}
+  </svg>
+  {CATEGORY_LABELS[category]}
+</span>

@@ -12,6 +12,7 @@ const blog = defineCollection({
       category: z.enum(["dev-notes", "off-topic"]),
       tags: z.array(z.string()).default([]),
       draft: z.boolean().default(false),
+      explainer: z.boolean().default(false),
       heroImage: image().optional(),
     }),
 });
