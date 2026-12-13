@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import { visit } from 'unist-util-visit';
 import { render } from 'pele';
@@ -56,10 +57,11 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [mdx({ remarkPlugins: [remarkMermaid] }), sitemap(), react()],
+  integrations: [mdx(), sitemap(), react()],
 
   markdown: {
-    remarkPlugins: [remarkMermaid],
+    // MDX inherits this processor, so plugins are listed once for .md and .mdx.
+    processor: unified({ remarkPlugins: [remarkMermaid] }),
     // Code blocks always use Catppuccin Mocha, in both light and dark site mode.
     shikiConfig: {
       theme: 'catppuccin-mocha',

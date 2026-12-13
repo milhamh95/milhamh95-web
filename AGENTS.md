@@ -6,9 +6,9 @@ system — read DESIGN.md before touching any styling.
 
 ## Commands
 
-- `npm run dev` — local dev server
-- `npm run build` — production build to `./dist/` (run this before considering a change done)
-- `npm run preview` — preview the production build
+- `bun run dev` — local dev server
+- `bun run build` — production build to `./dist/` (run this before considering a change done)
+- `bun run preview` — preview the production build
 
 ## Structure
 
@@ -20,7 +20,7 @@ system — read DESIGN.md before touching any styling.
   adapted from `reference/astrowind/` (gitignored, MIT-licensed template, reference only —
   never import from it).
 - Interactive post diagrams (e.g. `KafkaPartitionKeyMotion.tsx`) use React + framer motion via
-  `@astrojs/react`, hydrated with `client:load` in the post's `.mdx`. Prefer this over vanilla
+  `@astrojs/react`, hydrated with `client:visible` in the post's `.mdx`. Prefer this over vanilla
   JS/CSS for anything with timed, sequenced, or physics-based animation (state machines with
   multiple in-flight async pieces) — see `KafkaPartitionKey.astro` vs `KafkaPartitionKeyMotion.tsx`
   for why: framer motion's `onAnimationComplete` avoids manual race-condition guards (stale
@@ -28,7 +28,7 @@ system — read DESIGN.md before touching any styling.
   non-interactive markup stays plain `.astro` — don't reach for React by default.
 - `src/pages/open-graph/[...slug].ts` — generates the per-post share image; add a post and its
   OG image is generated automatically, nothing to wire up.
-- Drafts (`draft: true`): visible by direct URL in `npm run dev` only (`src/pages/blog/[slug].astro`
+- Drafts (`draft: true`): visible by direct URL in `bun run dev` only (`src/pages/blog/[slug].astro`
   checks `import.meta.env.DEV`), and listed in the nav's dev-only "Drafts" link →
   `src/pages/drafts/[...path].astro`. `getPublishedPosts()` always filters drafts out, even in
   dev — so a draft never appears in the homepage/blog list/tags, only via that Drafts page or a

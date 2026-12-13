@@ -11,6 +11,6 @@ This post is a draft. It won't appear in `/blog`, the home page, Tags, or RSS, a
 returns a 404 once the site is built for production.
 
 While `draft: true`, it's only reachable at its real URL (`/blog/draft-example`) when running
-`npm run dev` — so you can review it in context before publishing.
+`bun run dev` — so you can review it in context before publishing.
 
 Set `draft: false` (or delete the line) to publish it.

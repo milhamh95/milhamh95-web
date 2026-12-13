@@ -9,8 +9,8 @@ import offTopicDefault from "../../assets/category-defaults/off-topics.png";
 const CATEGORY_DEFAULTS = { "dev-notes": techDefault, "off-topic": offTopicDefault };
 
 export async function getStaticPaths() {
-  // Drafts get a page in `npm run dev` (import.meta.env.DEV), so you can preview
-  // at its real URL before publishing — but `npm run build` (what actually ships)
+  // Drafts get a page in `bun run dev` (import.meta.env.DEV), so you can preview
+  // at its real URL before publishing — but `bun run build` (what actually ships)
   // never generates the page at all, so a draft is a 404 in production, not just
   // hidden from lists. Set `draft: false` in the post's frontmatter to publish it.
   const posts = await getCollection("blog", ({ data }) => !data.draft || import.meta.env.DEV);
