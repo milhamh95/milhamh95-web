@@ -5,7 +5,8 @@ Reference: [plan.md](./plan.md) for the full project plan.
 ## Colors
 
 [Catppuccin](https://catppuccin.com/palette/) — Latte for light mode, Mocha for dark mode. Same color
-names in both; only the hex values change. Defined as CSS custom properties in
+names in both; only the hex values change. One exception for readability: in light mode, `text` is
+Mocha `base` (`#1e1e2e`) and `subtext1` is Mocha `surface1` (`#45475a`), darker than Latte. Defined as CSS custom properties in
 [src/styles/global.css](./src/styles/global.css), mapped to Tailwind utilities via `@theme`
 (e.g. `bg-base`, `text-mauve`, `border-surface0`).
 
@@ -36,7 +37,7 @@ Font: [Inter Variable](https://fontsource.org/fonts/inter), self-hosted via
 
 Sizes (16px base, nothing below 14px):
 
-- Post body / About: `prose` (16px)
+- Post body / About: `prose prose-lg` (18px on all screens)
 - Post title `text-4xl`, page titles `text-3xl`, post list titles + logo `text-xl`
 - Summaries, nav links, footer: no size class (inherits 16px). Never write `text-base` — it
   compiles to the Catppuccin `base` color (the page background), not 16px, and hides the text

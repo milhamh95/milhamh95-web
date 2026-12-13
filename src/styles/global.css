@@ -24,8 +24,8 @@
   --ctp-sapphire: #209fb5;
   --ctp-blue: #1e66f5;
   --ctp-lavender: #7287fd;
-  --ctp-text: #4c4f69;
-  --ctp-subtext1: #5c5f77;
+  --ctp-text: #1e1e2e; /* darker than Latte text: Mocha base, for readability */
+  --ctp-subtext1: #45475a; /* Mocha surface1 */
   --ctp-subtext0: #6c6f85;
   --ctp-overlay2: #7c7f93;
   --ctp-overlay1: #8c8fa1;

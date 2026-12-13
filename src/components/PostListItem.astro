@@ -30,7 +30,7 @@ const image = heroImage ?? CATEGORY_DEFAULTS[category];
      the category default PNGs have a transparent background designed for a
      dark backdrop, so their light text/icons disappear against Latte's light
      surface0 — same fixed-Mocha reasoning as code blocks in global.css. */}
-  <a href={href} class="block self-start overflow-hidden rounded-lg bg-[#313244] shadow-lg">
+  <a href={href} class="block self-start overflow-hidden rounded-lg border border-surface1 bg-[#313244]">
     <Image src={image} alt="" width={336} height={252} class="aspect-[4/3] w-full object-cover" />
   </a>
   <div>

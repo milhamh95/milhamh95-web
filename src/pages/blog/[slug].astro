@@ -70,11 +70,11 @@ const tocHeadings = headings.filter((h) => h.depth === 2);
     {/* bg-[#313244] (ctp-mocha surface0), fixed regardless of site theme: the
        category default PNGs have a transparent background designed for a
        dark backdrop — see the matching comment in PostListItem.astro. */}
-    <div class="mt-8 overflow-hidden rounded-lg bg-[#313244]">
+    <div class="mt-8 overflow-hidden rounded-lg border border-surface1 bg-[#313244]">
       <Image src={image} alt="" width={896} height={480} loading="eager" class="w-full object-cover" />
     </div>
 
-    <div class="prose lg:prose-lg mt-8 max-w-none">
+    <div class="prose prose-lg mt-8 max-w-none">
       <Content />
     </div>
   </article>
