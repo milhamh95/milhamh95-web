@@ -115,7 +115,7 @@ export default function KafkaPartitionKeyMotion() {
   return (
     <div className="not-prose my-6 rounded-lg border border-surface1 bg-mantle overflow-hidden">
       <div className="flex flex-wrap items-center gap-3 border-b border-surface1 px-4 py-3">
-        <span className="text-xs font-mono uppercase tracking-wide text-subtext0">Partition Key</span>
+        <span className="text-xs font-mono uppercase tracking-wide text-subtext1">Partition Key</span>
         <div className="flex gap-2">
           {(Object.keys(KEY_CONFIGS) as KeyName[]).map((key) => (
             <button
@@ -142,7 +142,7 @@ export default function KafkaPartitionKeyMotion() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.15 }}
-            className="text-sm text-subtext0 mb-5"
+            className="text-sm text-text mb-5"
           >
             {KEY_CONFIGS[activeKey].description}
           </motion.p>
@@ -151,7 +151,7 @@ export default function KafkaPartitionKeyMotion() {
         <div ref={stageRef} className="relative">
           <div className="flex justify-center mb-6">
             <span ref={badgeRef} className="inline-flex items-center gap-2 rounded-full bg-crust px-3 py-1.5 text-xs font-mono">
-              <span className="uppercase text-subtext0">Producer</span>
+              <span className="uppercase text-subtext1">Producer</span>
               <motion.span key={status} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-bold text-text">
                 {status}
               </motion.span>
@@ -196,29 +196,29 @@ export default function KafkaPartitionKeyMotion() {
             <div
               key={i}
               className={`flex flex-col items-center gap-0.5 rounded px-1 py-0.5 transition-colors duration-200 ${
-                i === hottestIdx ? "bg-red/15 text-red" : ""
+                i === hottestIdx ? "bg-red/15" : ""
               }`}
               style={{ width: "2.75rem" }}
             >
-              <span className={`text-xs font-mono ${i === hottestIdx ? "text-red" : "text-subtext0"}`}>P{i}</span>
-              <span className={`text-xs font-mono ${i === hottestIdx ? "text-red" : "text-text"}`}>{count}</span>
+              <span className={`text-xs font-mono ${i === hottestIdx ? "text-text" : "text-subtext1"}`}>P{i}</span>
+              <span className={`text-xs font-mono ${"text-text"}`}>{count}</span>
             </div>
           ))}
         </div>
 
         <div className="flex justify-between border-t border-surface1 pt-3 text-sm gap-2">
           <div>
-            <span className="block text-xs text-subtext0">PRODUCED</span>
+            <span className="block text-xs text-subtext1">PRODUCED</span>
             <span className="font-mono text-text">
               {produced} / {TOTAL_EVENTS}
             </span>
           </div>
           <div>
-            <span className="block text-xs text-subtext0">HOTTEST</span>
+            <span className="block text-xs text-subtext1">HOTTEST</span>
             <span className="font-mono text-text">{hottestIdx >= 0 ? `P${hottestIdx} (${hottestPct}%)` : "—"}</span>
           </div>
           <div className="text-right">
-            <span className="block text-xs text-subtext0">VERDICT</span>
+            <span className="block text-xs text-subtext1">VERDICT</span>
             <span className="italic text-text">{verdict}</span>
           </div>
         </div>
@@ -228,7 +228,7 @@ export default function KafkaPartitionKeyMotion() {
             type="button"
             onClick={play}
             disabled={status === "streaming…"}
-            className="px-3 py-1.5 rounded-md text-sm font-medium bg-blue text-base hover:opacity-90 disabled:opacity-50"
+            className="px-3 py-1.5 rounded-md text-sm font-medium bg-blue-strong text-base hover:opacity-90 disabled:opacity-50"
           >
             {status === "streaming…" ? "Playing…" : "Play"}
           </button>

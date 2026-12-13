@@ -11,11 +11,17 @@ names in both; only the hex values change. Defined as CSS custom properties in
 
 Roles:
 - `base` / `mantle` / `crust` — page background, darkest at `crust`
-- `text` / `subtext1` / `subtext0` — body text, dimmer for secondary text
+- `text` — headings and anything people read: post body, summaries, descriptions
+- `subtext1` — secondary text: dates, nav, footer, labels. Don't use `subtext0` or `overlay*` for
+  text: they are too faint in Latte
 - `overlay2` / `overlay1` / `overlay0` — borders, dividers, disabled states
 - `surface2` / `surface1` / `surface0` — cards, hover backgrounds
 - `accent` (alias for `mauve`) — links, buttons, active nav item, tags. Change once in
   `global.css` to re-skin the whole site.
+- `blue-strong` — filled buttons and badges with `base`/`crust` text on top
+- Never rely on color alone: pair it with a label, underline or border style
+- Callouts: info blue, success teal, warning yellow, danger red, each with its own icon and tint
+  strength; warning has a dashed border and danger a dotted one, as in diagrams
 - Other named colors (`red`, `green`, `peach`, `blue`, etc.) — available for one-off use
   (e.g. a warning callout), not the primary accent.
 

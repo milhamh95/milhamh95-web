@@ -19,9 +19,9 @@ const tags = [...tagCounts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
       {tags.map(([tag, count]) => (
         <a
           href={`/tags/${tag}`}
-          class="rounded-full bg-crust dark:bg-surface0 px-3 py-1 text-subtext1 lg:text-lg hover:text-accent"
+          class="rounded-full bg-crust dark:bg-surface0 px-3 py-1 text-subtext1 lg:text-lg hover:text-accent hover:underline"
         >
-          #{tag} <span class="text-subtext0">({count})</span>
+          #{tag} <span class="text-subtext1">({count})</span>
         </a>
       ))}
     </div>

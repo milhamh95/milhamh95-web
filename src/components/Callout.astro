@@ -5,19 +5,44 @@ type Props = {
 
 const { type = "info" } = Astro.props;
 
+// The tint strengths differ on purpose: together with the icon shape, they keep
+// the four types apart for color-blind readers. Don't even them out.
 const VARIANTS = {
-  info: { border: "border-blue", bg: "bg-blue/10", label: "Note" },
-  success: { border: "border-green", bg: "bg-green/10", label: "Success" },
-  warning: { border: "border-yellow", bg: "bg-yellow/10", label: "Warning" },
-  danger: { border: "border-red", bg: "bg-red/10", label: "Danger" },
+  info: {
+    border: "border-blue",
+    bg: "bg-blue/28",
+    label: "Note",
+    icon: '<circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" />',
+  },
+  success: {
+    border: "border-teal",
+    bg: "bg-teal/8",
+    label: "Success",
+    icon: '<circle cx="12" cy="12" r="10" /><path d="m8 12 3 3 5-6" />',
+  },
+  warning: {
+    border: "border-yellow border-dashed",
+    bg: "bg-yellow/24",
+    label: "Warning",
+    icon: '<path d="m10.3 3.9-8.5 14a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3l-8.5-14a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4M12 17h.01" />',
+  },
+  danger: {
+    border: "border-red border-dotted",
+    bg: "bg-red/24",
+    label: "Danger",
+    icon: '<path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9Z" /><path d="m15 9-6 6M9 9l6 6" />',
+  },
 } as const;
 
-const { border, bg, label } = VARIANTS[type];
+const { border, bg, label, icon } = VARIANTS[type];
 ---
 
-<div class:list={["border-l-4 rounded-r-md px-4 py-3", border, bg]}>
-  <p class="font-semibold text-text">{label}</p>
-  <div class="mt-1 text-subtext0">
+<div class:list={["my-4 border-l-8 rounded-r-md px-4 py-3", border, bg]}>
+  <p class="flex items-center gap-2 font-semibold text-text">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5 shrink-0" set:html={icon} />
+    {label}
+  </p>
+  <div class="mt-1 text-text">
     <slot />
   </div>
 </div>

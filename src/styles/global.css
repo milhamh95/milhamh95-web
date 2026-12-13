@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+::selection {
+  background-color: color-mix(in srgb, var(--color-overlay2) 30%, transparent);
+}
+
 /* .dark class on <html> switches the palette; see inline script in Layout.astro */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -129,16 +133,16 @@ html {
 /* Prose (About page, blog posts) follows the same tokens, so no dark:prose-invert needed —
    --color-* already swaps with the .dark class. */
 .prose {
-  --tw-prose-body: var(--color-subtext0);
+  --tw-prose-body: var(--color-text);
   --tw-prose-headings: var(--color-text);
   --tw-prose-links: var(--color-accent);
   --tw-prose-bold: var(--color-text);
-  --tw-prose-counters: var(--color-subtext0);
+  --tw-prose-counters: var(--color-subtext1);
   --tw-prose-bullets: var(--color-overlay0);
   --tw-prose-hr: var(--color-surface0);
   --tw-prose-quotes: var(--color-text);
   --tw-prose-quote-borders: var(--color-surface1);
-  --tw-prose-captions: var(--color-subtext0);
+  --tw-prose-captions: var(--color-subtext1);
   --tw-prose-code: var(--color-text);
   --tw-prose-pre-code: var(--color-text);
   --tw-prose-pre-bg: var(--color-mantle);
@@ -340,6 +344,6 @@ html {
   margin-right: 1rem;
   text-align: right;
   background-color: #11111b; /* ctp-mocha crust, matches pre bg: masks the code scrolling under it */
-  color: #6c7086; /* ctp-mocha overlay0 */
+  color: #7f849c; /* ctp-mocha overlay1 */
   user-select: none;
 }

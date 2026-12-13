@@ -5,7 +5,7 @@
 
 <div class="not-prose my-6 rounded-lg border border-surface1 bg-mantle overflow-hidden" data-kafka-partition>
   <div class="flex flex-wrap items-center gap-3 border-b border-surface1 px-4 py-3">
-    <span class="text-xs font-mono uppercase tracking-wide text-subtext0">Partition Key</span>
+    <span class="text-xs font-mono uppercase tracking-wide text-subtext1">Partition Key</span>
     <div class="flex gap-2">
       <button type="button" data-kafka-key="country_code" class="kafka-key-btn rounded-md px-3 py-1.5 text-sm font-mono font-semibold">country_code</button>
       <button type="button" data-kafka-key="user_id" class="kafka-key-btn rounded-md px-3 py-1.5 text-sm font-mono font-semibold">user_id</button>
@@ -13,12 +13,12 @@
   </div>
 
   <div class="p-4">
-    <p data-kafka-desc class="text-sm text-subtext0 mb-5"></p>
+    <p data-kafka-desc class="text-sm text-text mb-5"></p>
 
     <div data-kafka-stage class="relative">
       <div class="flex justify-center mb-6">
         <span data-kafka-badge class="inline-flex items-center gap-2 rounded-full bg-crust px-3 py-1.5 text-xs font-mono">
-          <span class="uppercase text-subtext0">Producer</span>
+          <span class="uppercase text-subtext1">Producer</span>
           <span data-kafka-status class="font-bold text-text">idle</span>
         </span>
       </div>
@@ -40,7 +40,7 @@
     <div class="flex justify-center gap-3 mb-6">
       {Array.from({ length: 8 }).map((_, i) => (
         <div data-kafka-label class="flex flex-col items-center gap-0.5 rounded px-1 py-0.5 transition-colors duration-200" style="width: 2.75rem;">
-          <span class="text-xs font-mono text-subtext0">P{i}</span>
+          <span class="text-xs font-mono text-subtext1">P{i}</span>
           <span data-kafka-count class="text-xs font-mono text-text">0</span>
         </div>
       ))}
@@ -48,21 +48,21 @@
 
     <div class="flex justify-between border-t border-surface1 pt-3 text-sm gap-2">
       <div>
-        <span class="block text-xs text-subtext0">PRODUCED</span>
+        <span class="block text-xs text-subtext1">PRODUCED</span>
         <span class="font-mono text-text"><span data-kafka-produced>0</span> / <span data-kafka-total>80</span></span>
       </div>
       <div>
-        <span class="block text-xs text-subtext0">HOTTEST</span>
+        <span class="block text-xs text-subtext1">HOTTEST</span>
         <span data-kafka-hottest class="font-mono text-text">—</span>
       </div>
       <div class="text-right">
-        <span class="block text-xs text-subtext0">VERDICT</span>
+        <span class="block text-xs text-subtext1">VERDICT</span>
         <span data-kafka-verdict class="italic text-text">—</span>
       </div>
     </div>
 
     <div class="flex gap-2 mt-4">
-      <button type="button" data-kafka-play class="px-3 py-1.5 rounded-md text-sm font-medium bg-blue text-base hover:opacity-90 disabled:opacity-50">Play</button>
+      <button type="button" data-kafka-play class="px-3 py-1.5 rounded-md text-sm font-medium bg-blue-strong text-base hover:opacity-90 disabled:opacity-50">Play</button>
       <button type="button" data-kafka-reset class="px-3 py-1.5 rounded-md text-sm font-medium border border-surface2 text-text hover:bg-surface0">Reset</button>
     </div>
   </div>
@@ -176,7 +176,6 @@
         bars[i].classList.toggle("bg-red", isHottest);
         bars[i].classList.toggle("bg-red/30", !isHottest);
         labels[i].classList.toggle("bg-red/15", isHottest);
-        labels[i].classList.toggle("text-red", isHottest);
       });
       producedEl.textContent = String(produced);
 

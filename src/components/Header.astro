@@ -27,7 +27,7 @@ const isActive = (href: string) => (href === "/" ? currentPath === "/" : current
           href={href}
           class:list={[
             "rounded-md px-3 py-2 font-medium transition-colors",
-            isActive(href) ? "text-accent" : "text-subtext0 hover:text-text",
+            isActive(href) ? "text-accent underline decoration-2 underline-offset-8" : "text-subtext1 hover:text-text",
           ]}
         >
           {text}
@@ -44,7 +44,7 @@ const isActive = (href: string) => (href === "/" ? currentPath === "/" : current
         aria-label="Toggle menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="rounded-md p-2 text-subtext0 hover:bg-surface0 hover:text-text"
+        class="rounded-md p-2 text-subtext1 hover:bg-surface0 hover:text-text"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5">
           <path d="M4 6h16M4 12h16M4 18h16" />
@@ -59,7 +59,7 @@ const isActive = (href: string) => (href === "/" ? currentPath === "/" : current
         href={href}
         class:list={[
           "rounded-md px-3 py-2 font-medium",
-          isActive(href) ? "text-accent" : "text-subtext0 hover:text-text",
+          isActive(href) ? "text-accent underline decoration-2 underline-offset-8" : "text-subtext1 hover:text-text",
         ]}
       >
         {text}

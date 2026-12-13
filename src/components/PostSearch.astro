@@ -12,11 +12,11 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
     type="search"
     id="post-search"
     placeholder={placeholder}
-    class="w-full rounded-md border border-surface0 bg-mantle px-3 py-2 text-text placeholder:text-subtext0 focus:border-accent focus:outline-none"
+    class="w-full rounded-md border border-surface0 bg-mantle px-3 py-2 text-text placeholder:text-subtext1 focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
     autocomplete="off"
   />
   <ul id="post-search-results" class="mt-8 flex flex-col gap-8" hidden></ul>
-  <p id="post-search-empty" class="mt-3 text-subtext0" hidden>No posts match.</p>
+  <p id="post-search-empty" class="mt-3 text-subtext1" hidden>No posts match.</p>
 </div>
 
 <script>
@@ -79,17 +79,17 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
         const tags = post.tags
           .map(
             (tag) =>
-              `<a href="/tags/${tag}" class="rounded-full bg-crust dark:bg-surface0 px-2.5 py-0.5 text-sm text-subtext1 hover:text-accent">#${tag}</a>`,
+              `<a href="/tags/${tag}" class="rounded-full bg-crust dark:bg-surface0 px-2.5 py-0.5 text-sm text-subtext1 hover:text-accent hover:underline">#${tag}</a>`,
           )
           .join("");
 
         return `<li class="border-t border-surface0 pt-4 first:border-t-0 first:pt-0">
           <article>
-            <p class="text-sm text-subtext0">${dateFormatter.format(new Date(post.pubDate))}</p>
+            <p class="text-sm text-subtext1">${dateFormatter.format(new Date(post.pubDate))}</p>
             <h2 class="mt-1 text-xl font-semibold text-text">
-              <a href="${href}" class="hover:text-accent">${post.title}</a>
+              <a href="${href}" class="hover:text-accent hover:underline">${post.title}</a>
             </h2>
-            <p class="mt-1 text-justify text-subtext0">${post.description}</p>
+            <p class="mt-1 text-justify text-text">${post.description}</p>
             ${tags ? `<div class="mt-2 flex flex-wrap gap-2">${tags}</div>` : ""}
           </article>
         </li>`;
