@@ -59,7 +59,7 @@
   --ctp-sapphire: #74c7ec;
   --ctp-blue: #89b4fa;
   --ctp-lavender: #b4befe;
-  --ctp-text: #cdd6f4;
+  --ctp-text: #e6e9ef; /* whiter than Mocha text: Latte mantle, for readability */
   --ctp-subtext1: #bac2de;
   --ctp-subtext0: #a6adc8;
   --ctp-overlay2: #9399b2;

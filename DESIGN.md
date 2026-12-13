@@ -6,7 +6,8 @@ Reference: [plan.md](./plan.md) for the full project plan.
 
 [Catppuccin](https://catppuccin.com/palette/) — Latte for light mode, Mocha for dark mode. Same color
 names in both; only the hex values change. One exception for readability: in light mode, `text` is
-Mocha `base` (`#1e1e2e`) and `subtext1` is Mocha `surface1` (`#45475a`), darker than Latte. Defined as CSS custom properties in
+Mocha `base` (`#1e1e2e`) and `subtext1` is Mocha `surface1` (`#45475a`), darker than Latte; in dark mode, `text` is Latte `mantle` (`#e6e9ef`), whiter than Mocha. Defined as
+CSS custom properties in
 [src/styles/global.css](./src/styles/global.css), mapped to Tailwind utilities via `@theme`
 (e.g. `bg-base`, `text-mauve`, `border-surface0`).
 
