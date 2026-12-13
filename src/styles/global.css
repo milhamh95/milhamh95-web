@@ -167,14 +167,6 @@ html {
   border: 1px solid var(--color-surface0);
 }
 
-/* Mermaid sets a background color for edge labels ("Yes"/"No" on arrows) but
-   never sets their text color, so it falls back to plain black in both
-   themes — unreadable against a dark-mode label background. */
-.prose .edgeLabel,
-.prose .edgeLabel p {
-  color: var(--color-text) !important;
-}
-
 .prose details {
   border: 1px solid var(--color-surface1);
   border-radius: 0.5rem;
@@ -209,14 +201,64 @@ html {
   border-radius: 0.5rem;
 }
 
-/* Mermaid diagrams aren't code — they recolor themselves for light/dark mode
-   (see Mermaid.astro), so the box around them must follow the mode too, not
-   stay fixed-Mocha like a real code block. --color-* already swaps with .dark. */
-.prose pre.mermaid {
-  background-color: var(--color-mantle) !important;
-  border-color: var(--color-surface0);
+/* Pele renders diagrams to inline SVG at build time (see remarkMermaid in
+   astro.config.mjs). Its colors are CSS variables, so the diagram follows
+   .dark with no re-render and no client-side JS. */
+.prose .mermaid-diagram {
+  --pele-bg: var(--color-mantle);
+  --pele-fg: var(--color-text);
+  --pele-muted: var(--color-overlay1);
+  --pele-line: var(--color-overlay0);
+  --pele-surface: color-mix(in srgb, var(--color-blue) 25%, var(--color-mantle));
+  --pele-surface-alt: var(--color-surface0);
+  --pele-border: var(--color-blue);
+  --pele-accent: var(--color-blue);
+  --pele-font: var(--font-sans);
   display: flex;
   justify-content: center;
+  margin-block: 1.75rem;
+  padding: 1rem;
+  overflow-x: auto;
+  background-color: var(--color-mantle);
+  border: 1px solid var(--color-surface0);
+  border-radius: 0.5rem;
+}
+
+.prose .mermaid-diagram svg {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Nodes are blue unless tagged :::done, :::warning or :::error. Tints were
+   picked by simulating color blindness; the border style repeats the meaning
+   so it never rests on color alone. */
+.prose .mermaid-diagram .pele-node:is(.done, .warning, .error) :is(rect, polygon, circle, path) {
+  fill: color-mix(in srgb, var(--node-color) var(--node-tint), var(--color-mantle));
+  stroke: var(--node-color);
+  stroke-width: 3px;
+}
+
+.prose .mermaid-diagram .pele-node.done {
+  --node-color: var(--color-green);
+  --node-tint: 15%;
+}
+
+.prose .mermaid-diagram .pele-node.warning {
+  --node-color: var(--color-yellow);
+  --node-tint: 30%;
+}
+
+.prose .mermaid-diagram .pele-node.warning :is(rect, polygon, circle, path) {
+  stroke-dasharray: 9 5;
+}
+
+.prose .mermaid-diagram .pele-node.error {
+  --node-color: var(--color-maroon);
+  --node-tint: 30%;
+}
+
+.prose .mermaid-diagram .pele-node.error :is(rect, polygon, circle, path) {
+  stroke-dasharray: 3 3;
 }
 
 /* Optional header bar for a code block: ```ts title="src/utils/sheets.ts" — the

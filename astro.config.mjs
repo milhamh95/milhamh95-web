@@ -6,20 +6,30 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { visit } from 'unist-util-visit';
+import { render } from 'pele';
 
 import react from '@astrojs/react';
 
-// Pulls ```mermaid fences out of the normal code path before Shiki sees them
-// (Shiki has no "mermaid" grammar and would error) and turns them into a
-// <pre class="mermaid"> holding the raw diagram source. Mermaid.astro renders
-// that client-side. Source is HTML-escaped since it becomes literal markup.
+// Renders ```mermaid fences to inline SVG at build time, before Shiki sees
+// them. Pele parses Mermaid syntax and runs without a DOM, so the diagram
+// ships as static markup and readers download no diagram JavaScript. Colors
+// come from --pele-* CSS variables (see global.css), so a theme switch needs
+// no re-render. A broken diagram falls back to its source as a code block
+// instead of failing the build.
 function remarkMermaid() {
   const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  return (tree) => {
+  return (tree, file) => {
     visit(tree, 'code', (node) => {
       if (node.lang !== 'mermaid') return;
-      node.type = 'html';
-      node.value = `<pre class="mermaid">${escape(node.value)}</pre>`;
+      try {
+        const { svg } = render(node.value);
+        node.type = 'html';
+        node.value = `<div class="mermaid-diagram">${svg}</div>`;
+      } catch (error) {
+        console.warn(`[mermaid] ${file?.path ?? 'unknown file'}: ${error.message}`);
+        node.type = 'html';
+        node.value = `<pre class="mermaid">${escape(node.value)}</pre>`;
+      }
     });
   };
 }
@@ -46,7 +56,7 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [mdx(), sitemap(), react()],
+  integrations: [mdx({ remarkPlugins: [remarkMermaid] }), sitemap(), react()],
 
   markdown: {
     remarkPlugins: [remarkMermaid],

@@ -57,6 +57,14 @@ Always Catppuccin **Mocha**, in both light and dark site mode, via Shiki
 (`shikiConfig.theme: 'catppuccin-mocha'` in `astro.config.mjs`, added in Phase 3 alongside
 the post page).
 
+## Diagrams
+
+Mermaid fences are rendered at build time by Pele and follow the theme. Nodes are blue by
+default. Tag one with `:::done` (green, thick border), `:::warning` (yellow, dashed) or
+`:::error` (maroon, dotted), e.g. `C[Publish]:::done`. Keep the border styles: they carry the
+meaning for color-blind readers, and the label should too. Don't use `classDef` with hex
+values: it doesn't change with the theme.
+
 ## Components
 
 - `Layout.astro` — page shell: `<head>`, font/CSS imports, no-flash theme script

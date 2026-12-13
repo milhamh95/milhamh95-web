@@ -132,8 +132,10 @@ export async function menambahBarisBaru(spreadsheetId: string) {
 ```mermaid
 flowchart LR
   A[Write post] --> B{Looks right?}
-  B -->|Yes| C[Publish]
-  B -->|No| A
+  B -->|Yes| C[Publish]:::done
+  B -->|Not yet| D[Revise]:::warning
+  D --> A
+  B -->|Build fails| E[Fix errors]:::error
 ```
 
 ## Embed
