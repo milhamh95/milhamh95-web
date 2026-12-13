@@ -70,7 +70,7 @@
   draw();
 
   // The layout can still shift after this first draw — most notably the
-  // self-hosted Inter font finishing its load and reflowing the hero text —
+  // self-hosted font finishing its load and reflowing the hero text —
   // leaving the canvas's fixed pixel size a beat behind the section's real
   // height. Redraw once fonts settle to close that gap.
   document.fonts?.ready.then(draw);

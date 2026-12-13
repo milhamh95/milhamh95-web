@@ -32,8 +32,9 @@ script in `src/layouts/Layout.astro`). No flash on load.
 
 ## Typography
 
-Font: [Inter Variable](https://fontsource.org/fonts/inter), self-hosted via
-`@fontsource-variable/inter`. No Google Fonts network call.
+Fonts: [Atkinson Hyperlegible Next](https://fontsource.org/fonts/atkinson-hyperlegible-next) for text
+and [JetBrains Mono](https://fontsource.org/fonts/jetbrains-mono) for code, both self-hosted via
+`@fontsource-variable/*`. No Google Fonts network call.
 
 Sizes (16px base, nothing below 14px):
 

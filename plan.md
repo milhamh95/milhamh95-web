@@ -44,7 +44,7 @@ Decided after grilling session on 2026-09-11.
 
 ## Look & design (→ DESIGN.md)
 - Base: Astrowind's blog **List** layout (`ListItem.astro` style — image left, text right, works with no image)
-- Font: Inter, self-hosted (`@fontsource-variable/inter`)
+- Fonts: Atkinson Hyperlegible Next + JetBrains Mono, self-hosted (see DESIGN.md)
 - Colors: Catppuccin Latte (light) / Catppuccin Mocha (dark), same color names across modes
 - Accent color: Mauve
 - Dark mode: follows OS preference by default, manual toggle overrides and persists (localStorage)

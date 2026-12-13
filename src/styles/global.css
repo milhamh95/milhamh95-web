@@ -106,7 +106,8 @@
   /* Semantic alias: change this one line to swap the site accent later. */
   --color-accent: var(--ctp-mauve);
 
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
 body {
