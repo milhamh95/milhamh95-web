@@ -1,7 +1,6 @@
 ---
 title: "Hello, world"
 description: "The first post on this blog — how it's built."
-featured: true
 pubDate: 2026-09-11
 category: "dev-notes"
 tags: ["astro", "meta"]

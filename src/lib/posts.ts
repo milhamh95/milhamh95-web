@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import featuredIds from "../data/featured.json";
 
 export async function getPublishedPosts(): Promise<CollectionEntry<"blog">[]> {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -11,6 +12,19 @@ export function formatDate(date: Date): string {
 
 export function formatShortDate(date: Date): string {
   return date.toLocaleDateString("en-GB", { month: "short", day: "numeric" });
+}
+
+export const FEATURED_COUNT = 3;
+
+/** The posts listed in src/data/featured.json, in that order; none until all are filled. */
+export async function getFeaturedPosts(): Promise<CollectionEntry<"blog">[]> {
+  const posts = await getPublishedPosts();
+  const chosen = featuredIds.flatMap((id) => {
+    const post = posts.find((candidate) => candidate.id === id);
+    if (!post) console.warn(`[featured] no published post "${id}"`);
+    return post ? [post] : [];
+  });
+  return chosen.length === FEATURED_COUNT ? chosen : [];
 }
 
 export const CATEGORY_LABELS = { "dev-notes": "Dev Notes", "life-log": "Life Log" } as const;

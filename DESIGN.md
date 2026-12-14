@@ -60,8 +60,8 @@ A calm notebook: one `max-w-3xl` column, generous spacing, minimal chrome.
   (`.hex-bg`), from 64rem wide. Home also has a three-colour bar under
   the headline, and a square and rule on each section heading. Decoration never sits behind text.
 - **Home**: avatar, headline, intro with highlighted links, featured posts, then the
-  five latest posts. The featured row (cards with a 16:9 cover above the title; beside it on mobile) appears once three published posts have
-  `featured: true`, and those posts are left out of the latest five.
+  five latest posts. The featured row (cards with a 16:9 cover above the title; beside it on mobile) shows the three posts listed in
+  `src/data/featured.json`, in that order, and those posts are left out of the latest five.
 - **Post lists** (home, blog, category, tag, search): compact rows grouped by year, with a 160px
   16:9 cover thumbnail on the left (hidden on phones). Title and date on one line, then description, then category, reading time and tags.
 - **Post page**: title, one line of meta, tags, cover (always 16:9, full width, cropped from the center;

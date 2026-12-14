@@ -1,0 +1,172 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import featured from "../../data/featured.json";
+import { FEATURED_COUNT, formatDate, getPublishedPosts } from "../../lib/posts";
+
+// Zero paths in production, so the page is not built. See drafts/[...path].astro.
+export async function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return [{ params: { path: undefined } }];
+}
+
+const posts = await getPublishedPosts();
+const options = posts.map((post) => ({ id: post.id, title: post.data.title, date: formatDate(post.data.pubDate) }));
+const slots = Array.from({ length: FEATURED_COUNT }, (_, i) => options.find((option) => option.id === featured[i]));
+---
+
+<Layout title="Featured (dev only) | milhamh">
+  <section class="mx-auto w-full max-w-3xl px-4 py-12">
+    <h1 class="text-3xl font-semibold text-text">Featured posts</h1>
+    <p class="mt-2 text-text">
+      Only visible in <code>bun run dev</code>. Saved to <code>src/data/featured.json</code>; commit that file to publish.
+      The home page shows the section only when all {FEATURED_COUNT} are chosen.
+    </p>
+
+    <form id="featured-form" class="mt-8 flex flex-col gap-4" data-posts={JSON.stringify(options)}>
+      {slots.map((chosen, i) => (
+        <div class="slot">
+          <label for={`slot-${i}`} class="text-text">Position {i + 1}</label>
+          <div class="relative mt-1">
+            <input
+              id={`slot-${i}`}
+              type="text"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls={`results-${i}`}
+              aria-autocomplete="list"
+              autocomplete="off"
+              placeholder="Search posts by title"
+              value={chosen?.title ?? ""}
+              data-id={chosen?.id ?? ""}
+              class="w-full rounded-lg border border-overlay2 bg-base px-3 py-2 text-text placeholder:text-subtext1"
+            />
+            <ul id={`results-${i}`} role="listbox" class="absolute inset-x-0 z-10 mt-1 hidden max-h-72 overflow-y-auto rounded-lg border border-overlay2 bg-mantle py-1 shadow-lg"></ul>
+          </div>
+        </div>
+      ))}
+      <div class="flex items-center gap-4">
+        <button type="submit" class="rounded-lg border border-accent px-4 py-2 text-accent hover:bg-surface0">Save</button>
+        <p role="status" class="text-text"></p>
+      </div>
+    </form>
+  </section>
+</Layout>
+
+<script>
+  interface Option {
+    id: string;
+    title: string;
+    date: string;
+  }
+
+  const form = document.querySelector<HTMLFormElement>("#featured-form")!;
+  const status = form.querySelector('[role="status"]')!;
+  const posts: Option[] = JSON.parse(form.dataset.posts!);
+  const inputs = [...form.querySelectorAll<HTMLInputElement>('[role="combobox"]')];
+
+  for (const input of inputs) {
+    const list = input.closest(".slot")!.querySelector<HTMLUListElement>('[role="listbox"]')!;
+    let matches: Option[] = [];
+    let active = 0;
+
+    const close = () => {
+      list.classList.add("hidden");
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    };
+
+    const choose = (post?: Option) => {
+      input.dataset.id = post?.id ?? "";
+      input.value = post?.title ?? "";
+      status.textContent = "";
+      close();
+    };
+
+    const highlight = (index: number) => {
+      active = Math.max(0, Math.min(index, matches.length - 1));
+      [...list.children].forEach((item, i) => item.setAttribute("aria-selected", String(i === active)));
+      const item = list.children[active];
+      if (!item) return;
+      input.setAttribute("aria-activedescendant", item.id);
+      item.scrollIntoView({ block: "nearest" });
+    };
+
+    const open = (query: string) => {
+      const taken = inputs.filter((other) => other !== input).map((other) => other.dataset.id);
+      const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+      matches = posts.filter(
+        (post) => !taken.includes(post.id) && words.every((word) => post.title.toLowerCase().includes(word)),
+      );
+
+      list.replaceChildren(
+        ...matches.map((post, i) => {
+          const item = document.createElement("li");
+          item.id = `${list.id}-${i}`;
+          item.setAttribute("role", "option");
+          item.className = "flex cursor-pointer justify-between gap-4 px-3 py-2 text-text aria-selected:bg-surface0 aria-selected:underline";
+          const date = document.createElement("span");
+          date.className = "shrink-0 text-subtext1";
+          date.textContent = post.date;
+          item.append(post.title, date);
+          // mousedown, so the choice lands before the input loses focus.
+          item.addEventListener("mousedown", (event) => {
+            event.preventDefault();
+            choose(post);
+          });
+          return item;
+        }),
+      );
+      if (!matches.length) {
+        const empty = document.createElement("li");
+        empty.className = "px-3 py-2 text-subtext1";
+        empty.textContent = "No matching posts";
+        list.append(empty);
+      }
+
+      list.classList.remove("hidden");
+      input.setAttribute("aria-expanded", "true");
+      if (matches.length) highlight(0);
+    };
+
+    // Show every post on focus; the current title is selected, so typing replaces it.
+    input.addEventListener("focus", () => {
+      input.select();
+      open("");
+    });
+    input.addEventListener("click", () => {
+      if (list.classList.contains("hidden")) open("");
+    });
+    input.addEventListener("input", () => open(input.value));
+
+    input.addEventListener("keydown", (event) => {
+      const isOpen = !list.classList.contains("hidden");
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (isOpen) highlight(active + (event.key === "ArrowDown" ? 1 : -1));
+        else open("");
+      } else if (event.key === "Enter" && isOpen) {
+        event.preventDefault();
+        if (input.value && matches[active]) choose(matches[active]);
+        else if (!input.value) choose();
+      } else if (event.key === "Escape") {
+        choose(posts.find((post) => post.id === input.dataset.id));
+      }
+    });
+
+    // Emptying the box clears the position; anything half-typed reverts.
+    input.addEventListener("blur", () => {
+      choose(input.value ? posts.find((post) => post.id === input.dataset.id) : undefined);
+    });
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const ids = inputs.map((input) => input.dataset.id).filter(Boolean);
+    const response = await fetch("/__featured", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(ids),
+    });
+    status.textContent = await response.text();
+  });
+</script>

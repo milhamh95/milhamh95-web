@@ -10,6 +10,7 @@ import { visit } from 'unist-util-visit';
 import { render } from 'pele';
 
 import react from '@astrojs/react';
+import { featuredEditor } from './src/dev/featured-editor.mjs';
 
 // Renders ```mermaid fences to inline SVG at build time, before Shiki sees
 // them. Pele parses Mermaid syntax and runs without a DOM, so the diagram
@@ -54,7 +55,7 @@ export default defineConfig({
   site: 'https://milhamh.com',
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss(), featuredEditor()]
   },
 
   integrations: [mdx(), sitemap(), react()],

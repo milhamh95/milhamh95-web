@@ -1,7 +1,6 @@
 ---
 title: "Splitting this blog into Dev Notes and Life Log"
 description: "Why I added a category field instead of reusing tags, and how generated cover images work."
-featured: true
 pubDate: 2026-09-12
 category: "dev-notes"
 tags: ["astro"]

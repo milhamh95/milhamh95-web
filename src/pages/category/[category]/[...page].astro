@@ -21,7 +21,7 @@ const { page } = Astro.props;
 const label = CATEGORY_LABELS[category];
 ---
 
-<Layout title={`${label} | milhamh.com`} description={`Posts in ${label}.`}>
+<Layout title={`${label} | milhamh`} description={`Posts in ${label}.`}>
   <section class="mx-auto w-full max-w-3xl px-4 py-12">
     <h1 class="text-3xl font-semibold text-text">{label}</h1>
     <PostSearch category={category} placeholder={`Search ${label} by title…`} />
