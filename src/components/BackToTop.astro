@@ -1,0 +1,24 @@
+<button
+  id="back-to-top"
+  type="button"
+  aria-label="Back to top"
+  class="invisible fixed right-4 bottom-4 z-30 flex size-11 items-center justify-center rounded-full border border-overlay2 bg-base text-text opacity-0 shadow-md hover:bg-surface0 data-visible:visible data-visible:opacity-100 motion-safe:transition-[opacity,visibility] motion-safe:duration-200"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5">
+    <path d="M12 19V5M5 12l7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  const button = document.getElementById("back-to-top")!;
+  const update = () => button.toggleAttribute("data-visible", window.scrollY > window.innerHeight);
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+
+  button.addEventListener("click", () => {
+    window.scrollTo({ top: 0 });
+    // The button hides at the top, so hand keyboard focus to the content.
+    document.getElementById("content")?.focus({ preventScroll: true });
+  });
+</script>

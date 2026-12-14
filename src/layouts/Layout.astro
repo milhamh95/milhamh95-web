@@ -5,6 +5,7 @@ import bodyFont from "@fontsource-variable/atkinson-hyperlegible-next/files/atki
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import BackToTop from "../components/BackToTop.astro";
 import CodeCopyButtons from "../components/CodeCopyButtons.astro";
 
 interface Props {
@@ -56,6 +57,7 @@ const ogImageUrl = new URL(`/open-graph/${ogSlug}.png`, Astro.site);
       <slot />
     </main>
     <Footer />
+    <BackToTop />
     <CodeCopyButtons />
   </body>
 </html>
