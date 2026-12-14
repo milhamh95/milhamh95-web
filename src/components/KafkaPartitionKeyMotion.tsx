@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 const PARTITIONS = 8;
 const TOTAL_EVENTS = 80;
@@ -38,6 +38,7 @@ export default function KafkaPartitionKeyMotion() {
   const [status, setStatus] = useState<"idle" | "streaming…" | "done">("idle");
   const [balls, setBalls] = useState<Ball[]>([]);
 
+  const reducedMotion = useReducedMotion();
   const intervalRef = useRef(0);
   const ballIdRef = useRef(0);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -78,14 +79,18 @@ export default function KafkaPartitionKeyMotion() {
 
   // Bar height/count only update once a ball lands, so the fill visually
   // matches the ball arriving instead of jumping ahead of it.
-  function land(ball: Ball) {
-    setBalls((prev) => prev.filter((b) => b.id !== ball.id));
-    setCounts((prev) => prev.map((c, i) => (i === ball.idx ? c + 1 : c)));
+  function count(idx: number) {
+    setCounts((prev) => prev.map((c, i) => (i === idx ? c + 1 : c)));
     setProduced((prev) => {
       const next = prev + 1;
       if (next >= TOTAL_EVENTS) setStatus("done");
       return next;
     });
+  }
+
+  function land(ball: Ball) {
+    setBalls((prev) => prev.filter((b) => b.id !== ball.id));
+    count(ball.idx);
   }
 
   function play() {
@@ -102,7 +107,9 @@ export default function KafkaPartitionKeyMotion() {
         return;
       }
       spawned++;
-      spawnBall(pickPartition(weights));
+      const idx = pickPartition(weights);
+      if (reducedMotion) count(idx);
+      else spawnBall(idx);
     }, TICK_MS);
   }
 
@@ -115,13 +122,14 @@ export default function KafkaPartitionKeyMotion() {
   return (
     <div className="not-prose my-6 rounded-lg border border-surface1 bg-mantle overflow-hidden">
       <div className="flex flex-wrap items-center gap-3 border-b border-surface1 px-4 py-3">
-        <span className="text-xs font-mono uppercase tracking-wide text-subtext1">Partition Key</span>
+        <span className="text-sm font-mono uppercase tracking-wide text-subtext1">Partition Key</span>
         <div className="flex gap-2">
           {(Object.keys(KEY_CONFIGS) as KeyName[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => selectKey(key)}
+              aria-pressed={activeKey === key}
               className="rounded-md px-3 py-1.5 text-sm font-mono font-semibold"
               style={{
                 backgroundColor: activeKey === key ? "var(--ctp-text)" : "var(--ctp-surface0)",
@@ -138,9 +146,9 @@ export default function KafkaPartitionKeyMotion() {
         <AnimatePresence mode="wait">
           <motion.p
             key={activeKey}
-            initial={{ opacity: 0, y: -4 }}
+            initial={{ opacity: 0, y: reducedMotion ? 0 : -4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
+            exit={{ opacity: 0, y: reducedMotion ? 0 : 4 }}
             transition={{ duration: 0.15 }}
             className="text-sm text-text mb-5"
           >
@@ -150,7 +158,7 @@ export default function KafkaPartitionKeyMotion() {
 
         <div ref={stageRef} className="relative">
           <div className="flex justify-center mb-6">
-            <span ref={badgeRef} className="inline-flex items-center gap-2 rounded-full bg-crust px-3 py-1.5 text-xs font-mono">
+            <span ref={badgeRef} className="inline-flex items-center gap-2 rounded-full bg-crust px-3 py-1.5 text-sm font-mono">
               <span className="uppercase text-subtext1">Producer</span>
               <motion.span key={status} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-bold text-text">
                 {status}
@@ -171,7 +179,7 @@ export default function KafkaPartitionKeyMotion() {
                 <motion.div
                   className={`w-full transition-colors duration-200 ${i === hottestIdx ? "bg-red" : "bg-red/30"}`}
                   animate={{ height: Math.max(4, (count / maxCount) * 160) }}
-                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                  transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 25 }}
                 />
               </div>
             ))}
@@ -200,25 +208,25 @@ export default function KafkaPartitionKeyMotion() {
               }`}
               style={{ width: "2.75rem" }}
             >
-              <span className={`text-xs font-mono ${i === hottestIdx ? "text-text" : "text-subtext1"}`}>P{i}</span>
-              <span className={`text-xs font-mono ${"text-text"}`}>{count}</span>
+              <span className={`text-sm font-mono ${i === hottestIdx ? "text-text" : "text-subtext1"}`}>P{i}</span>
+              <span className={`text-sm font-mono ${"text-text"}`}>{count}</span>
             </div>
           ))}
         </div>
 
         <div className="flex justify-between border-t border-surface1 pt-3 text-sm gap-2">
           <div>
-            <span className="block text-xs text-subtext1">PRODUCED</span>
+            <span className="block text-sm text-subtext1">PRODUCED</span>
             <span className="font-mono text-text">
               {produced} / {TOTAL_EVENTS}
             </span>
           </div>
           <div>
-            <span className="block text-xs text-subtext1">HOTTEST</span>
+            <span className="block text-sm text-subtext1">HOTTEST</span>
             <span className="font-mono text-text">{hottestIdx >= 0 ? `P${hottestIdx} (${hottestPct}%)` : "—"}</span>
           </div>
           <div className="text-right">
-            <span className="block text-xs text-subtext1">VERDICT</span>
+            <span className="block text-sm text-subtext1">VERDICT</span>
             <span className="italic text-text">{verdict}</span>
           </div>
         </div>

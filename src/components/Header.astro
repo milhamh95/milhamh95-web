@@ -24,6 +24,7 @@ const isActive = (href: string) => (href === "/" ? currentPath === "/" : current
         {links.map(({ text, href }) => (
           <a
             href={href}
+            aria-current={isActive(href) ? (currentPath === href ? "page" : "true") : undefined}
             class:list={[
               "rounded-full px-3 py-1.5 font-medium transition-colors",
         isActive(href) ? "text-accent underline decoration-2 underline-offset-8" : "text-subtext1 hover:bg-surface0 hover:text-text",
@@ -56,6 +57,7 @@ const isActive = (href: string) => (href === "/" ? currentPath === "/" : current
       {links.map(({ text, href }) => (
         <a
           href={href}
+          aria-current={isActive(href) ? (currentPath === href ? "page" : "true") : undefined}
           class:list={[
             "rounded-full px-3 py-1.5 font-medium transition-colors",
         isActive(href) ? "text-accent underline decoration-2 underline-offset-8" : "text-subtext1 hover:bg-surface0 hover:text-text",

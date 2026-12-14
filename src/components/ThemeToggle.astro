@@ -23,6 +23,8 @@
       if (!event.target.closest('.theme-toggle')) return;
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      const themeColor = document.querySelector('meta[name=theme-color]');
+      themeColor.content = themeColor.dataset[isDark ? 'dark' : 'light'];
     });
   }
 </script>

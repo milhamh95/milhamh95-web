@@ -5,7 +5,7 @@
 
 <div class="not-prose my-6 rounded-lg border border-surface1 bg-mantle overflow-hidden" data-kafka-partition>
   <div class="flex flex-wrap items-center gap-3 border-b border-surface1 px-4 py-3">
-    <span class="text-xs font-mono uppercase tracking-wide text-subtext1">Partition Key</span>
+    <span class="text-sm font-mono uppercase tracking-wide text-subtext1">Partition Key</span>
     <div class="flex gap-2">
       <button type="button" data-kafka-key="country_code" class="kafka-key-btn rounded-md px-3 py-1.5 text-sm font-mono font-semibold">country_code</button>
       <button type="button" data-kafka-key="user_id" class="kafka-key-btn rounded-md px-3 py-1.5 text-sm font-mono font-semibold">user_id</button>
@@ -17,7 +17,7 @@
 
     <div data-kafka-stage class="relative">
       <div class="flex justify-center mb-6">
-        <span data-kafka-badge class="inline-flex items-center gap-2 rounded-full bg-crust px-3 py-1.5 text-xs font-mono">
+        <span data-kafka-badge class="inline-flex items-center gap-2 rounded-full bg-crust px-3 py-1.5 text-sm font-mono">
           <span class="uppercase text-subtext1">Producer</span>
           <span data-kafka-status class="font-bold text-text">idle</span>
         </span>
@@ -30,7 +30,7 @@
             class="flex flex-col-reverse w-full bg-surface0 border border-surface2 rounded-t overflow-hidden"
             style="width: 2.75rem; height: 160px;"
           >
-            <div data-kafka-bar class="w-full bg-red/30 transition-[height,background-color] duration-200" style="height: 4px;" />
+            <div data-kafka-bar class="w-full bg-red/30 transition-[height,background-color] duration-200 motion-reduce:transition-none" style="height: 4px;" />
           </div>
         ))}
       </div>
@@ -40,23 +40,23 @@
     <div class="flex justify-center gap-3 mb-6">
       {Array.from({ length: 8 }).map((_, i) => (
         <div data-kafka-label class="flex flex-col items-center gap-0.5 rounded px-1 py-0.5 transition-colors duration-200" style="width: 2.75rem;">
-          <span class="text-xs font-mono text-subtext1">P{i}</span>
-          <span data-kafka-count class="text-xs font-mono text-text">0</span>
+          <span class="text-sm font-mono text-subtext1">P{i}</span>
+          <span data-kafka-count class="text-sm font-mono text-text">0</span>
         </div>
       ))}
     </div>
 
     <div class="flex justify-between border-t border-surface1 pt-3 text-sm gap-2">
       <div>
-        <span class="block text-xs text-subtext1">PRODUCED</span>
+        <span class="block text-sm text-subtext1">PRODUCED</span>
         <span class="font-mono text-text"><span data-kafka-produced>0</span> / <span data-kafka-total>80</span></span>
       </div>
       <div>
-        <span class="block text-xs text-subtext1">HOTTEST</span>
+        <span class="block text-sm text-subtext1">HOTTEST</span>
         <span data-kafka-hottest class="font-mono text-text">—</span>
       </div>
       <div class="text-right">
-        <span class="block text-xs text-subtext1">VERDICT</span>
+        <span class="block text-sm text-subtext1">VERDICT</span>
         <span data-kafka-verdict class="italic text-text">—</span>
       </div>
     </div>
@@ -86,6 +86,7 @@
   const TOTAL_EVENTS = 80;
   const TICK_MS = 80;
   const BALL_MS = 260;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const KEY_CONFIGS: Record<string, KeyConfig> = {
     country_code: {
@@ -133,6 +134,12 @@
 
     function spawnBall(idx: number, onLand: () => void) {
       const thisRun = runId;
+      if (reducedMotion.matches) {
+        setTimeout(() => {
+          if (thisRun === runId) onLand();
+        }, BALL_MS);
+        return;
+      }
       const stageRect = stage.getBoundingClientRect();
       const badgeRect = badge.getBoundingClientRect();
       const trackRect = tracks[idx].getBoundingClientRect();
@@ -160,7 +167,10 @@
 
     function setActiveKey(key: string) {
       activeKey = key;
-      keyBtns.forEach((btn) => btn.setAttribute("data-active", String(btn.dataset.kafkaKey === key)));
+      keyBtns.forEach((btn) => {
+        btn.setAttribute("data-active", String(btn.dataset.kafkaKey === key));
+        btn.setAttribute("aria-pressed", String(btn.dataset.kafkaKey === key));
+      });
       descEl.textContent = KEY_CONFIGS[key].description;
     }
 

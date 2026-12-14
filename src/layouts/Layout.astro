@@ -26,6 +26,8 @@ const ogImageUrl = new URL(`/open-graph/${ogSlug}.png`, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+    {/* The base color of each flavor; a meta tag can't read CSS variables. */}
+    <meta name="theme-color" content="#eff1f5" data-light="#eff1f5" data-dark="#1e1e2e" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -39,6 +41,8 @@ const ogImageUrl = new URL(`/open-graph/${ogSlug}.png`, Astro.site);
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       if (stored === 'dark' || (!stored && prefersDark)) {
         document.documentElement.classList.add('dark');
+        const themeColor = document.querySelector('meta[name=theme-color]');
+        themeColor.content = themeColor.dataset.dark;
       }
     </script>
   </head>

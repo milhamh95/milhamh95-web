@@ -8,6 +8,7 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
 ---
 
 <div class="mt-6" data-category={category}>
+  <label for="post-search" class="sr-only">Search posts by title</label>
   <input
     type="search"
     id="post-search"
@@ -16,7 +17,8 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
     autocomplete="off"
   />
   <ul id="post-search-results" class="mt-4 divide-y divide-surface0" hidden></ul>
-  <p id="post-search-empty" class="mt-3 text-subtext1" hidden>No posts match.</p>
+  <p id="post-search-status" role="status" class="sr-only"></p>
+  <p id="post-search-empty" class="mt-3 text-subtext1" aria-hidden="true" hidden>No posts match.</p>
 </div>
 
 <script>
@@ -42,6 +44,7 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
     | undefined;
   const results = document.getElementById("post-search-results") as HTMLUListElement;
   const empty = document.getElementById("post-search-empty") as HTMLParagraphElement;
+  const status = document.getElementById("post-search-status") as HTMLParagraphElement;
   const postList = document.getElementById("post-list") as HTMLDivElement;
   const pagination = document.getElementById("pagination") as HTMLElement | null;
 
@@ -63,6 +66,7 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
       results.hidden = true;
       empty.hidden = true;
       results.innerHTML = "";
+      status.textContent = "";
       postList.hidden = false;
       pagination?.removeAttribute("hidden");
       return;
@@ -104,5 +108,7 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
 
     results.hidden = matches.length === 0;
     empty.hidden = matches.length > 0;
+    status.textContent =
+      matches.length === 0 ? "No posts match." : `${matches.length} ${matches.length === 1 ? "post" : "posts"} found.`;
   });
 </script>

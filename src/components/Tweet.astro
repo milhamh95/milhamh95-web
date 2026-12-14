@@ -19,7 +19,7 @@ try {
 ---
 
 <div class="tweet not-prose my-6 [color-scheme:normal]" data-tweet-id={id}>
-  <div class="tweet-fallback rounded-lg border border-surface1 bg-mantle p-5 text-text [&_a]:text-accent [&_a:hover]:underline [&_blockquote>p]:mb-3 [&_blockquote>p]:text-lg">
+  <div class="tweet-fallback rounded-lg border border-surface1 bg-base p-5 text-text [&_a]:text-accent [&_a]:underline [&_blockquote>p]:mb-3 [&_blockquote>p]:text-lg">
     {html ? <Fragment set:html={html} /> : <a href={url}>View this post on X</a>}
   </div>
 </div>

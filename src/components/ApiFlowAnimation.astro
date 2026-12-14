@@ -9,18 +9,18 @@
 
     <g>
       <rect x="20" y="60" width="140" height="60" rx="8" class="fill-surface0 stroke-blue" stroke-width="2" />
-      <text x="90" y="95" text-anchor="middle" class="fill-text text-[14px] font-medium">Client</text>
+      <text x="90" y="95" text-anchor="middle" class="fill-text text-[14px] font-medium max-sm:text-[26px]">Client</text>
     </g>
     <g>
       <rect x="240" y="60" width="120" height="60" rx="8" class="fill-surface0 stroke-blue" stroke-width="2" />
-      <text x="300" y="95" text-anchor="middle" class="fill-text text-[14px] font-medium">Backend</text>
+      <text x="300" y="95" text-anchor="middle" class="fill-text text-[14px] font-medium max-sm:text-[26px]">Backend</text>
     </g>
     <g>
       <rect x="510" y="60" width="70" height="60" rx="8" class="fill-surface0 stroke-blue" stroke-width="2" />
-      <text x="545" y="95" text-anchor="middle" class="fill-text text-[14px] font-medium">DB</text>
+      <text x="545" y="95" text-anchor="middle" class="fill-text text-[14px] font-medium max-sm:text-[26px]">DB</text>
     </g>
 
-    <text data-af-label x="300" y="35" text-anchor="middle" class="fill-subtext1 text-[13px]"></text>
+    <text data-af-label x="300" y="35" text-anchor="middle" class="fill-subtext1 text-[13px] max-sm:text-[26px]"></text>
     <circle data-af-dot r="6" class="fill-blue" cx="90" cy="90" style="display: none;" />
   </svg>
 
@@ -40,6 +40,8 @@
     { fromX: 300, toX: 90, y: 90, label: "200 OK", durationMs: 900 },
   ];
   const TOTAL_MS = STAGES.reduce((sum, s) => sum + s.durationMs, 0);
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function initApiFlow(root: HTMLElement) {
     const dot = root.querySelector<SVGCircleElement>("[data-af-dot]")!;
@@ -69,7 +71,8 @@
         return;
       }
       const { stage, progress } = stageAt(Math.min(elapsed, TOTAL_MS));
-      const x = stage.fromX + (stage.toX - stage.fromX) * progress;
+      // Reduced motion: the dot steps between endpoints instead of travelling.
+      const x = reducedMotion.matches ? stage.toX : stage.fromX + (stage.toX - stage.fromX) * progress;
       dot.style.display = "";
       dot.setAttribute("cx", String(x));
       dot.setAttribute("cy", String(stage.y));

@@ -147,6 +147,8 @@ const tocHeadings = headings.filter((h) => h.depth === 2);
           // has .text-subtext1/.border-transparent declared after .text-accent/
           // .border-accent, so the default class wins even while the active
           // class is also present. Swap them explicitly instead of stacking.
+          if (isActive) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
           a.classList.toggle('text-accent', isActive);
           a.classList.toggle('text-subtext1', !isActive);
           a.parentElement.classList.toggle('border-accent', isActive);
