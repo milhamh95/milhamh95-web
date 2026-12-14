@@ -1,0 +1,69 @@
+---
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+
+// The text is fetched at build time, as the fallback for when X's script is blocked.
+const id = url.match(/status\/(\d+)/)?.[1];
+let html: string | undefined;
+try {
+  const endpoint = `https://publish.twitter.com/oembed?omit_script=1&dnt=true&url=${encodeURIComponent(url)}`;
+  const response = await fetch(endpoint, { signal: AbortSignal.timeout(5000) });
+  if (response.ok) html = (await response.json()).html;
+  else console.warn(`[tweet] ${url}: HTTP ${response.status}`);
+} catch (error) {
+  console.warn(`[tweet] ${url}: ${(error as Error).message}`);
+}
+---
+
+<div class="tweet not-prose my-6 [color-scheme:normal]" data-tweet-id={id}>
+  <div class="tweet-fallback rounded-lg border border-surface1 bg-mantle p-5 text-text [&_a]:text-accent [&_a:hover]:underline [&_blockquote>p]:mb-3 [&_blockquote>p]:text-lg">
+    {html ? <Fragment set:html={html} /> : <a href={url}>View this post on X</a>}
+  </div>
+</div>
+
+<script>
+  import { loadScript, whenNear } from "../lib/embeds";
+
+  interface Twitter {
+    widgets: {
+      createTweet(id: string, host: HTMLElement, options: object): Promise<HTMLElement | undefined>;
+    };
+  }
+
+  type TwitterWindow = Window & { twttr?: Twitter };
+
+  const isDark = () => document.documentElement.classList.contains("dark");
+
+  async function show(tweet: HTMLElement) {
+    await loadScript("https://platform.twitter.com/widgets.js");
+    const twitter = (window as TwitterWindow).twttr!;
+    const dark = isDark();
+    const widget = await twitter.widgets.createTweet(tweet.dataset.tweetId!, tweet, {
+      theme: dark ? "dark" : "light",
+      align: "center",
+      dnt: true,
+    });
+    if (!widget) return;
+    // The theme may have changed while X was rendering.
+    if (dark !== isDark()) {
+      widget.remove();
+      return show(tweet);
+    }
+    for (const child of [...tweet.children]) if (child !== widget) child.remove();
+  }
+
+  // Load X's script only when a tweet is about to scroll into view.
+  whenNear(".tweet[data-tweet-id]", (tweet) => {
+    show(tweet).catch(() => {});
+
+    let dark = isDark();
+    new MutationObserver(() => {
+      if (dark === isDark()) return;
+      dark = isDark();
+      show(tweet).catch(() => {});
+    }).observe(document.documentElement, { attributeFilter: ["class"] });
+  });
+</script>

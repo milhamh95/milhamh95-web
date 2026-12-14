@@ -1,0 +1,29 @@
+---
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<div class="facebook-post not-prose my-6 flex justify-center overflow-x-auto [color-scheme:normal]">
+  <div class="fb-post" data-href={url} data-show-text="true">
+    <a href={url} class="fb-xfbml-parse-ignore text-accent hover:underline">View this post on Facebook</a>
+  </div>
+</div>
+
+<script>
+  import { loadScript, whenNear } from "../lib/embeds";
+
+  type FacebookWindow = Window & { FB?: { XFBML: { parse(element: HTMLElement): void } } };
+
+  whenNear(".facebook-post", (host) => {
+    // Facebook accepts 350 to 750px and does not resize after rendering.
+    const post = host.querySelector<HTMLElement>(".fb-post")!;
+    post.dataset.width = String(Math.min(500, Math.max(350, host.clientWidth)));
+
+    loadScript("https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v23.0")
+      .then(() => (window as FacebookWindow).FB?.XFBML.parse(host))
+      .catch(() => {});
+  });
+</script>

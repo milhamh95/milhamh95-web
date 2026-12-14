@@ -43,6 +43,7 @@ const ogImageUrl = new URL(`/open-graph/${ogSlug}.png`, Astro.site);
     </script>
   </head>
   <body class="flex min-h-screen flex-col">
+    <div class="edge-dots edge-dots-top" aria-hidden="true"></div>
     <Header />
     <main class:list={["hex-bg flex flex-1 flex-col", decoration && `hex-${decoration}`]}>
       <slot />

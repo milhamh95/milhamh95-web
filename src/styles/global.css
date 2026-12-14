@@ -391,6 +391,9 @@ html {
   inset-block: 0;
   z-index: -1;
   width: var(--hex-width);
+  /* Ends below the last cluster that fits whole, so the footer never slices one. */
+  height: calc(round(down, 100% - var(--hex-offset) - var(--hex-width) * var(--hex-ratio) + 54rem, 56rem) - 56rem + var(--hex-offset) + var(--hex-width) * var(--hex-ratio));
+  mask-position: 0 var(--hex-offset);
   pointer-events: none;
   mask-size: var(--hex-width) 56rem;
   mask-repeat: repeat-y;
@@ -398,6 +401,8 @@ html {
 
 .hex-bg::before {
   --hex-width: 5rem;
+  --hex-offset: 0rem;
+  --hex-ratio: 0.8;
   right: 0;
   background-color: var(--color-mauve);
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165.75 131.04' preserveAspectRatio='xMaxYMin meet'%3E%3Cpolygon points='26,50 47,38 47,14 26,2 5,14 5,38' fill-opacity='0.2'/%3E%3Cpolygon points='72,50 92,38 92,14 72,2 51,14 51,38' fill-opacity='0.35'/%3E%3Cpolygon points='117,50 138,38 138,14 117,2 96,14 96,38' fill-opacity='0.25'/%3E%3Cpolygon points='94,89 115,77 115,54 94,42 74,54 74,77' fill-opacity='0.15'/%3E%3Cpolygon points='140,89 160,77 160,54 140,42 119,54 119,77' fill-opacity='0.3'/%3E%3Cpolygon points='117,129 138,117 138,93 117,81 96,93 96,117' fill-opacity='0.12'/%3E%3C/svg%3E");
@@ -405,10 +410,11 @@ html {
 
 .hex-bg::after {
   --hex-width: 6rem;
+  --hex-offset: 28rem;
+  --hex-ratio: 1.09;
   left: 0;
   background-color: var(--color-blue);
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120.25 131.04' preserveAspectRatio='xMinYMin meet'%3E%3Cpolygon points='26,50 47,38 47,14 26,2 5,14 5,38' fill-opacity='0.15'/%3E%3Cpolygon points='49,89 69,77 69,54 49,42 28,54 28,77' fill-opacity='0.35'/%3E%3Cpolygon points='94,89 115,77 115,54 94,42 74,54 74,77' fill-opacity='0.18'/%3E%3Cpolygon points='26,129 47,117 47,93 26,81 5,93 5,117' fill-opacity='0.25'/%3E%3Cpolygon points='72,129 92,117 92,93 72,81 51,93 51,117' fill-opacity='0.35'/%3E%3C/svg%3E");
-  mask-position: 0 28rem;
 }
 
 /* Narrow screens have no margin, so only the home page keeps its first cluster, beside the avatar. */
@@ -425,7 +431,12 @@ html {
 
   .hex-bg::before {
     --hex-width: 7rem;
+    --hex-offset: 3rem;
     mask-repeat: repeat-y;
+  }
+
+  .hex-bg::after {
+    --hex-offset: 31rem;
   }
 }
 
@@ -444,6 +455,24 @@ html {
   .hex-toc::before {
     display: none;
   }
+}
+
+/* Halftone dots along the very top and bottom of the page. Decoration only. */
+.edge-dots {
+  height: 6rem;
+  pointer-events: none;
+  background-color: var(--color-mauve);
+  mask: url("/accents/halftone.svg") repeat-x left bottom / 80rem 6rem;
+  opacity: 0.55;
+}
+
+.edge-dots-top {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: -1;
+  transform: scaleY(-1);
+  opacity: 0.35;
 }
 
 @media (prefers-reduced-motion: no-preference) {

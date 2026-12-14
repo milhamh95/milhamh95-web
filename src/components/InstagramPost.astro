@@ -1,0 +1,25 @@
+---
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<div class="instagram-post not-prose my-6 flex justify-center [color-scheme:normal]">
+  <blockquote class="instagram-media w-full max-w-[540px]" data-instgrm-permalink={url} data-instgrm-captioned data-instgrm-version="14">
+    <a href={url} class="text-accent hover:underline">View this post on Instagram</a>
+  </blockquote>
+</div>
+
+<script>
+  import { loadScript, whenNear } from "../lib/embeds";
+
+  type InstagramWindow = Window & { instgrm?: { Embeds: { process(): void } } };
+
+  whenNear(".instagram-post", () => {
+    loadScript("https://www.instagram.com/embed.js")
+      .then(() => (window as InstagramWindow).instgrm?.Embeds.process())
+      .catch(() => {});
+  });
+</script>

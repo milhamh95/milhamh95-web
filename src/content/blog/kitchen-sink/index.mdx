@@ -13,6 +13,9 @@ import StepDiagramSample from "../../../components/StepDiagramSample.astro";
 import ApiFlowAnimation from "../../../components/ApiFlowAnimation.astro";
 import KafkaPartitionKey from "../../../components/KafkaPartitionKey.astro";
 import KafkaPartitionKeyMotion from "../../../components/KafkaPartitionKeyMotion.tsx";
+import Tweet from "../../../components/Tweet.astro";
+import InstagramPost from "../../../components/InstagramPost.astro";
+import FacebookPost from "../../../components/FacebookPost.astro";
 import sampleImage from "../hello-world/cover.png";
 
 ## Step-by-step diagram
@@ -153,3 +156,17 @@ flowchart LR
   frameborder="0"
   allowfullscreen
 ></iframe>
+
+## Embed a post from X
+
+<Tweet url="https://x.com/jack/status/20" />
+
+<Tweet url="https://x.com/robcdee_/status/2131585849020305890" />
+
+## Embed a post from Instagram
+
+<InstagramPost url="https://www.instagram.com/p/fA9uwTtkSN/" />
+
+## Embed a post from Facebook
+
+<FacebookPost url="https://www.facebook.com/20531316728/posts/10154009990506729/" />

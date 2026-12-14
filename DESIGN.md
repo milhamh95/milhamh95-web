@@ -55,7 +55,8 @@ A calm notebook: one `max-w-3xl` column, generous spacing, minimal chrome.
 - **Header**: a floating pill (`bg-base`, `surface0` border;
   `mantle` would push light-mode mauve below 4.5:1) stuck to the top. The footer is
   only a top border.
-- **Decoration**: on every page, hexagon clusters alternate right and left down the margins
+- **Decoration**: a band of halftone dots (`.edge-dots`) runs along the top and bottom of every
+  page. It carries no information and never sits behind body text. On every page, hexagon clusters alternate right and left down the margins
   (`.hex-bg`), from 64rem wide. Home also has a three-colour bar under
   the headline, and a square and rule on each section heading. Decoration never sits behind text.
 - **Home**: avatar, headline, intro with highlighted links, social pills, featured posts, then the
