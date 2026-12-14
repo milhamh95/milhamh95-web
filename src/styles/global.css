@@ -1,6 +1,27 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Arial sized to match Atkinson, so lines don't rewrap when the web font arrives. */
+@font-face {
+  font-family: "Atkinson Fallback";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 99.1%;
+  ascent-override: 98.9%;
+  descent-override: 32.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Atkinson Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 97.3%;
+  ascent-override: 100.7%;
+  descent-override: 32.9%;
+  line-gap-override: 0%;
+}
+
 ::selection {
   background-color: color-mix(in srgb, var(--color-overlay2) 30%, transparent);
 }
@@ -112,7 +133,7 @@
   /* Semantic alias: change this one line to swap the site accent later. */
   --color-accent: var(--ctp-mauve);
 
-  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
@@ -490,7 +511,7 @@ html {
 
 @media (prefers-reduced-motion: no-preference) {
   .rise {
-    animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rise 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: calc(var(--rise-order, 0) * 70ms);
   }
 }
