@@ -22,6 +22,7 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
 <script>
   type SearchEntry = {
     slug: string;
+    image: string;
     title: string;
     description: string;
     pubDate: string;
@@ -82,7 +83,11 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
         const category = post.category === "dev-notes" ? "Dev Notes" : "Off Topics";
 
         return `<li class="py-4">
-          <article class="group">
+          <article class="group flex gap-4">
+            <a href="${href}" tabindex="-1" aria-hidden="true" class="hidden shrink-0 self-start sm:block">
+              <img src="${post.image}" alt="" width="320" height="180" loading="lazy" class="aspect-video w-40 rounded-md border border-surface1 object-cover" />
+            </a>
+            <div class="min-w-0 flex-1">
             <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
               <h2 class="text-xl font-semibold text-text">
                 <a href="${href}" class="underline-offset-4 group-hover:text-accent group-hover:underline">${post.title}</a>
@@ -91,6 +96,7 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
             </div>
             <p class="mt-1 text-text">${post.description}</p>
             <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-subtext1"><span>${category}</span>${tags}</div>
+            </div>
           </article>
         </li>`;
       })

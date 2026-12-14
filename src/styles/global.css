@@ -155,6 +155,19 @@ html {
   --tw-prose-td-borders: var(--color-surface0);
 }
 
+/* Typography wraps inline code in literal backticks; a chip marks it instead. */
+.prose code::before,
+.prose code::after {
+  content: none;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--color-surface0);
+  border-radius: 0.375rem;
+  background-color: var(--color-mantle);
+}
+
 /* Typography's default table only draws horizontal rules; add the vertical
    lines and a header background so it reads as a grid. */
 .prose table {
@@ -365,11 +378,72 @@ html {
   background-color: color-mix(in srgb, var(--mark) 32%, transparent);
 }
 
-.dot-grid {
-  background-image: radial-gradient(var(--color-overlay0) 1px, transparent 1px);
-  background-size: 18px 18px;
-  mask-image: radial-gradient(ellipse at top right, black, transparent 65%);
-  opacity: 0.5;
+/* Hexagon clusters in the page margins, alternating right and left every 28rem. */
+.hex-bg {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.hex-bg::before,
+.hex-bg::after {
+  position: absolute;
+  inset-block: 0;
+  z-index: -1;
+  width: var(--hex-width);
+  pointer-events: none;
+  mask-size: var(--hex-width) 56rem;
+  mask-repeat: repeat-y;
+}
+
+.hex-bg::before {
+  --hex-width: 5rem;
+  right: 0;
+  background-color: var(--color-mauve);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165.75 131.04' preserveAspectRatio='xMaxYMin meet'%3E%3Cpolygon points='26,50 47,38 47,14 26,2 5,14 5,38' fill-opacity='0.2'/%3E%3Cpolygon points='72,50 92,38 92,14 72,2 51,14 51,38' fill-opacity='0.35'/%3E%3Cpolygon points='117,50 138,38 138,14 117,2 96,14 96,38' fill-opacity='0.25'/%3E%3Cpolygon points='94,89 115,77 115,54 94,42 74,54 74,77' fill-opacity='0.15'/%3E%3Cpolygon points='140,89 160,77 160,54 140,42 119,54 119,77' fill-opacity='0.3'/%3E%3Cpolygon points='117,129 138,117 138,93 117,81 96,93 96,117' fill-opacity='0.12'/%3E%3C/svg%3E");
+}
+
+.hex-bg::after {
+  --hex-width: 6rem;
+  left: 0;
+  background-color: var(--color-blue);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120.25 131.04' preserveAspectRatio='xMinYMin meet'%3E%3Cpolygon points='26,50 47,38 47,14 26,2 5,14 5,38' fill-opacity='0.15'/%3E%3Cpolygon points='49,89 69,77 69,54 49,42 28,54 28,77' fill-opacity='0.35'/%3E%3Cpolygon points='94,89 115,77 115,54 94,42 74,54 74,77' fill-opacity='0.18'/%3E%3Cpolygon points='26,129 47,117 47,93 26,81 5,93 5,117' fill-opacity='0.25'/%3E%3Cpolygon points='72,129 92,117 92,93 72,81 51,93 51,117' fill-opacity='0.35'/%3E%3C/svg%3E");
+  mask-position: 0 28rem;
+}
+
+/* Narrow screens have no margin, so only the home page keeps its first cluster, beside the avatar. */
+.hex-home::before {
+  content: "";
+  mask-repeat: no-repeat;
+}
+
+@media (min-width: 64rem) {
+  .hex-bg::before,
+  .hex-bg::after {
+    content: "";
+  }
+
+  .hex-bg::before {
+    --hex-width: 7rem;
+    mask-repeat: repeat-y;
+  }
+}
+
+@media (min-width: 80rem) {
+  .hex-bg::before {
+    --hex-width: 10rem;
+  }
+
+  .hex-bg::after {
+    --hex-width: 8rem;
+  }
+}
+
+/* The table of contents takes the right margin until the screen is very wide. */
+@media (80rem <= width < 100rem) {
+  .hex-toc::before {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

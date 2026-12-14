@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import CategoryMark from "./CategoryMark.astro";
+import { getPatternUrl } from "../lib/covers";
 import { formatDate, formatShortDate, getReadingTime } from "../lib/posts";
 import type { CollectionEntry } from "astro:content";
 
@@ -11,24 +13,34 @@ interface Props {
 }
 
 const { post, showYear = false, headingLevel: Heading = "h3" } = Astro.props;
-const { title, description, pubDate, tags, category } = post.data;
+const { title, description, pubDate, tags, category, heroImage } = post.data;
 ---
 
-<article class="group py-4">
-  <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
-    <Heading class="text-xl font-semibold text-text">
-      <a href={`/blog/${post.id}`} class="underline-offset-4 group-hover:text-accent group-hover:underline">{title}</a>
-    </Heading>
-    <time datetime={pubDate.toISOString()} class="shrink-0 font-mono text-sm text-subtext1">
-      {showYear ? formatDate(pubDate) : formatShortDate(pubDate)}
-    </time>
-  </div>
-  <p class="mt-1 text-text">{description}</p>
-  <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-subtext1">
-    <CategoryMark category={category} />
-    <span>{getReadingTime(post)}</span>
-    {tags.map((tag) => (
-      <a href={`/tags/${tag}`} class="hover:text-accent hover:underline">#{tag}</a>
-    ))}
+<article class="group flex gap-4 py-4">
+  {/* The title is the accessible link, so this duplicate is skipped by keyboard and screen readers. */}
+  <a href={`/blog/${post.id}`} tabindex="-1" aria-hidden="true" class="hidden shrink-0 self-start sm:block">
+    {heroImage ? (
+      <Image src={heroImage} alt="" width={320} height={180} class="aspect-video w-40 rounded-md border border-surface1 object-cover" />
+    ) : (
+      <img src={getPatternUrl(post)} alt="" width="320" height="180" loading="lazy" class="aspect-video w-40 rounded-md border border-surface1" />
+    )}
+  </a>
+  <div class="min-w-0 flex-1">
+    <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
+      <Heading class="text-xl font-semibold text-text">
+        <a href={`/blog/${post.id}`} class="underline-offset-4 group-hover:text-accent group-hover:underline">{title}</a>
+      </Heading>
+      <time datetime={pubDate.toISOString()} class="shrink-0 font-mono text-sm text-subtext1">
+        {showYear ? formatDate(pubDate) : formatShortDate(pubDate)}
+      </time>
+    </div>
+    <p class="mt-1 text-text">{description}</p>
+    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-subtext1">
+      <CategoryMark category={category} />
+      <span>{getReadingTime(post)}</span>
+      {tags.map((tag) => (
+        <a href={`/tags/${tag}`} class="hover:text-accent hover:underline">#{tag}</a>
+      ))}
+    </div>
   </div>
 </article>

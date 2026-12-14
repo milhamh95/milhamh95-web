@@ -9,10 +9,15 @@ draft: true
 
 import Callout from "../../../components/Callout.astro";
 import Figure from "../../../components/Figure.astro";
+import StepDiagramSample from "../../../components/StepDiagramSample.astro";
 import ApiFlowAnimation from "../../../components/ApiFlowAnimation.astro";
 import KafkaPartitionKey from "../../../components/KafkaPartitionKey.astro";
 import KafkaPartitionKeyMotion from "../../../components/KafkaPartitionKeyMotion.tsx";
-import devNotesImage from "../../../assets/category-defaults/dev-notes.png";
+import sampleImage from "../hello-world/cover.png";
+
+## Step-by-step diagram
+
+<StepDiagramSample />
 
 ## API flow animation
 
@@ -118,9 +123,9 @@ export async function menambahBarisBaru(spreadsheetId: string) {
 ## Image with caption
 
 <Figure
-  src={devNotesImage}
+  src={sampleImage}
   alt="Dev Notes category default cover"
-  caption="Default cover image used for posts in the Dev Notes category."
+  caption="Sample image with a caption."
 />
 
 ## Horizontal rule
