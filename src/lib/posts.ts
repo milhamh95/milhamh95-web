@@ -13,7 +13,7 @@ export function formatShortDate(date: Date): string {
   return date.toLocaleDateString("en-GB", { month: "short", day: "numeric" });
 }
 
-export const CATEGORY_LABELS = { "dev-notes": "Dev Notes", "off-topic": "Off Topics" } as const;
+export const CATEGORY_LABELS = { "dev-notes": "Dev Notes", "life-log": "Life Log" } as const;
 
 const WORDS_PER_MINUTE = 200;
 

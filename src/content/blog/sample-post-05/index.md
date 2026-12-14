@@ -2,7 +2,7 @@
 title: "Sample Post 05"
 description: "Sample post number 05, used to test blog pagination."
 pubDate: 2026-08-05
-category: "off-topic"
+category: "life-log"
 tags: ["sample"]
 ---
 

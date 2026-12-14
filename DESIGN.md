@@ -53,13 +53,13 @@ Home headline is `text-4xl sm:text-5xl`; dates in lists and section labels use `
 A calm notebook: one `max-w-3xl` column, generous spacing, minimal chrome.
 
 - **Header**: a floating pill (`bg-base`, `surface0` border;
-  `mantle` would push light-mode mauve below 4.5:1) stuck to the top. The footer is
-  only a top border.
+  `mantle` would push light-mode mauve below 4.5:1) stuck to the top. The footer has a
+  top border, copyright, a Tags link and social links.
 - **Decoration**: a band of halftone dots (`.edge-dots`) runs along the top and bottom of every
   page. It carries no information and never sits behind body text. On every page, hexagon clusters alternate right and left down the margins
   (`.hex-bg`), from 64rem wide. Home also has a three-colour bar under
   the headline, and a square and rule on each section heading. Decoration never sits behind text.
-- **Home**: avatar, headline, intro with highlighted links, social pills, featured posts, then the
+- **Home**: avatar, headline, intro with highlighted links, featured posts, then the
   five latest posts. The featured row (cards with a 16:9 cover above the title; beside it on mobile) appears once three published posts have
   `featured: true`, and those posts are left out of the latest five.
 - **Post lists** (home, blog, category, tag, search): compact rows grouped by year, with a 160px
@@ -67,7 +67,7 @@ A calm notebook: one `max-w-3xl` column, generous spacing, minimal chrome.
 - **Post page**: title, one line of meta, tags, cover (always 16:9, full width, cropped from the center;
   use 1920×1080 sources for `heroImage`; posts without one get an SVG pattern generated from
   the slug in `src/lib/covers.ts`, straight-edged styles for Dev Notes, curves and
-  stars for Off Topics), body. Same 46rem text width as other pages. The table of contents sits in the
+  stars for Life Log), body. Same 46rem text width as other pages. The table of contents sits in the
   right margin from `xl` (1280px) up, where it doesn't push the text off center.
 
 ## Color blindness

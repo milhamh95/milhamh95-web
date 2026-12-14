@@ -110,10 +110,10 @@ const sparkles: Pattern = (random, paint) =>
     );
   });
 
-/** Straight edges for Dev Notes, curves and stars for Off Topics, so the two differ by shape, not only color. */
+/** Straight edges for Dev Notes, curves and stars for Life Log, so the two differ by shape, not only color. */
 const PATTERNS = {
   "dev-notes": [squares, hexagons, triangles, diamonds, circuit],
-  "off-topic": [circles, rings, waves, arcs, sparkles],
+  "life-log": [circles, rings, waves, arcs, sparkles],
 };
 
 export function renderPattern(slug: string, category: CollectionEntry<"blog">["data"]["category"]) {

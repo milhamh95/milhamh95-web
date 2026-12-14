@@ -1,6 +1,6 @@
 ---
 interface Props {
-  category?: "dev-notes" | "off-topic";
+  category?: "dev-notes" | "life-log";
   placeholder?: string;
 }
 
@@ -26,7 +26,7 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
     title: string;
     description: string;
     pubDate: string;
-    category: "dev-notes" | "off-topic";
+    category: "dev-notes" | "life-log";
     tags: string[];
   };
 
@@ -80,7 +80,7 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
         const tags = post.tags
           .map((tag) => `<a href="/tags/${tag}" class="hover:text-accent hover:underline">#${tag}</a>`)
           .join("");
-        const category = post.category === "dev-notes" ? "Dev Notes" : "Off Topics";
+        const category = post.category === "dev-notes" ? "Dev Notes" : "Life Log";
 
         return `<li class="py-4">
           <article class="group flex gap-4">
