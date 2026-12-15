@@ -48,6 +48,11 @@ const ogImageUrl = new URL(`/open-graph/${ogSlug}.png`, Astro.site);
         themeColor.content = themeColor.dataset.dark;
       }
     </script>
+
+    {/* Fetch a same-site page when a link is hovered or pressed. No JavaScript; other browsers ignore it. */}
+    <script is:inline type="speculationrules">
+      {"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+    </script>
   </head>
   <body class="flex min-h-screen flex-col">
     <a href="#content" class="sr-only rounded-full border-2 border-accent bg-base font-semibold text-text focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2">Skip to content</a>

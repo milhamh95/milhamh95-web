@@ -53,6 +53,7 @@ function transformerCodeTitle() {
 // https://astro.build/config
 export default defineConfig({
   site: 'https://milhamh.com',
+  trailingSlash: 'never',
 
   vite: {
     plugins: [tailwindcss(), featuredEditor()]

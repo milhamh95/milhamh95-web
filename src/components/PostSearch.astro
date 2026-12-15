@@ -48,14 +48,20 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
   const postList = document.getElementById("post-list") as HTMLDivElement;
   const pagination = document.getElementById("pagination") as HTMLElement | null;
 
-  let index: SearchEntry[] | null = null;
+  let index: Promise<SearchEntry[]> | undefined;
 
-  async function loadIndex(): Promise<SearchEntry[]> {
-    if (!index) {
-      const res = await fetch("/search-index.json");
-      const all = (await res.json()) as SearchEntry[];
-      index = scopeCategory ? all.filter((post) => post.category === scopeCategory) : all;
-    }
+  // The promise is cached, so keystrokes during the first download share it.
+  function loadIndex(): Promise<SearchEntry[]> {
+    index ??= fetch("/search-index.json")
+      .then((res) => {
+        if (!res.ok) throw new Error(`search index: HTTP ${res.status}`);
+        return res.json() as Promise<SearchEntry[]>;
+      })
+      .then((all) => (scopeCategory ? all.filter((post) => post.category === scopeCategory) : all))
+      .catch((error) => {
+        index = undefined;
+        throw error;
+      });
     return index;
   }
 
@@ -76,6 +82,8 @@ const { category, placeholder = "Search all posts by title…" } = Astro.props;
     pagination?.setAttribute("hidden", "");
 
     const entries = await loadIndex();
+    // The box may have changed or been cleared while the index was downloading.
+    if (query !== input.value.trim().toLowerCase()) return;
     const matches = entries.filter((post) => post.title.toLowerCase().includes(query));
 
     results.innerHTML = matches

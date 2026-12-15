@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Scan src only: docs elsewhere in the repo mention class names that would ship as unused CSS. */
+@import "tailwindcss" source("../");
 @plugin "@tailwindcss/typography";
 
 /* Arial sized to match Atkinson, so lines don't rewrap when the web font arrives. */

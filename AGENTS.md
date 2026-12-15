@@ -9,6 +9,7 @@ project plan; where it disagrees with this file or the code, they win.
 - `bun run dev` — local dev server
 - `bun run build` — production build to `./dist/` (run this before considering a change done)
 - `bun run preview` — preview the production build
+- `bun run perf` — build, then fail if any page is over the size budget in `scripts/perf-budget.mjs`
 
 If `bun` is not on the shell's PATH, use `node_modules/.bin/astro dev` / `build`. After changing
 the content schema the dev server can serve stale data: stop it, delete `.astro/data-store.json`,
@@ -73,7 +74,7 @@ same diagram both ways. In vanilla code, cancel timers and intervals on reset. R
 
 Commit or push only when asked. When asked to push to `main`:
 
-1. Run the build.
+1. Run `bun run perf`.
 2. Check that no unfinished post is missing `draft: true`, and that every name in
    `featured.json` is a published post.
 3. Commit, leaving out `.claude/` except `.claude/skills/`, then push the current branch and fast-forward `main` to it.

@@ -8,11 +8,12 @@ export async function GET(context: APIContext) {
     title: "milhamh.com",
     description: "Muhammad Ilham Hidayat's personal blog.",
     site: context.site!,
+    trailingSlash: false,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.pubDate,
-      link: `/blog/${post.id}/`,
+      link: `/blog/${post.id}`,
     })),
   });
 }
