@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
@@ -13,25 +13,25 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.3.1",
-    "@astrojs/mdx": "8.0.1",
-    "@astrojs/react": "6.0.5",
-    "@astrojs/rss": "4.0.19",
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/react": "7.1.10",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
     "@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "@tailwindcss/typography": "0.5.20",
-    "@tailwindcss/vite": "4.3.3",
-    "@types/react": "19.3.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "astro": "7.3.2",
-    "astro-og-canvas": "0.13.1",
-    "framer-motion": "13.3.0",
+    "astro": "7.5.1",
+    "astro-og-canvas": "0.13.3",
+    "framer-motion": "15.0.2",
     "pele": "1.13.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "tailwindcss": "4.3.3",
-    "unist-util-visit": "5.1.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "unist-util-visit": "5.2.0"
   },
   "allowScripts": {
     "esbuild": true
