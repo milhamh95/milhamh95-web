@@ -70,6 +70,23 @@ same diagram both ways. In vanilla code, cancel timers and intervals on reset. R
   colors already swap via CSS variables, so most components need no `dark:` prefix at all.
 - No unnecessary comments. Comment only what the code can't say by itself.
 
+## Updating packages
+
+Every 3 months. Last done: December 2026. Dependencies are pinned to exact versions, and
+`bun.lock` is committed. If `bun` is not installed, use `npx bun@latest`.
+
+1. `bun outdated` for newer versions, `bun audit` for known security issues.
+2. Write the new exact versions in `package.json`, then `bun install`. Read the release notes for
+   major versions.
+3. `bun audit fix` for vulnerable packages that other packages pull in. Report what remains.
+4. If a package needs a newer Node, raise `engines.node` to match.
+5. Run `bun run perf`, then run the app and check the pages, search, theme toggle, mobile menu
+   and code copy. The React animation is only in the kitchen-sink draft, so check it there.
+6. Update "Last done" above.
+
+Between updates, run `bun audit` monthly and don't wait to fix a high or critical issue in a
+package the site uses.
+
 ## Publishing
 
 Commit or push only when asked. When asked to push to `main`:
